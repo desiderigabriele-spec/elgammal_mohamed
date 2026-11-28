@@ -2,6 +2,8 @@
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PrimaDopo from '../components/PrimaDopo.astro';
+import VideoLavoro from '../components/VideoLavoro.astro';
+import posa from '../assets/lavori/autobloccanti-posa.jpg';
 import prima from '../assets/foto/cantiere-prima.webp';
 import dopo from '../assets/foto/stanza-porte.webp';
 import f1 from '../assets/foto/soggiorno-rasato.webp';
@@ -18,6 +20,7 @@ import { linguaDi } from '../i18n/lingue';
 import { t as testi, f as riempi } from '../i18n/testi';
 const l = linguaDi(Astro);
 const W = testi(l).lavori;
+const VV = W.video;
 // Quando arrivano le foto vere: sostituire qui foto e tipo, e i testi in src/i18n/testi (lavori.voci), e togliere "esempio".
 const base = [
   { foto: f1, t: 'rasatura' }, { foto: f2, t: 'facciate' }, { foto: f3, t: 'cartongesso' },
@@ -37,11 +40,30 @@ const mostrati = W.mostrati;
         <p class="read">{W.testo}</p>
         <p class="todo" style="justify-self:start;padding:6px 10px">{W.todo}</p>
       </div>
-      <PrimaDopo prima={prima} dopo={dopo} altPrima={W.altPrima} altDopo={W.altDopo} />
+      <!-- lavori veri, in video -->
+      <div class="vid" id="video">
+        <div class="vid-h">
+          <p class="mono kicker">{VV.sopra}</p>
+          <h2>{VV.titolo}<b>{VV.titoloForte}</b></h2>
+          <p class="read">{VV.testo}</p>
+        </div>
+        <figure class="v-casa">
+          <VideoLavoro src="/video/appartamento-milano.mp4" poster="/video/appartamento-milano.jpg" alt={VV.casa.alt} w={960} h={540} cambio={13.25} />
+          <figcaption><strong>{VV.casa.t}</strong><span>{VV.casa.luogo} · {VV.casa.d}</span></figcaption>
+        </figure>
+        <figure class="v-est">
+          <div class="v-due">
+            <VideoLavoro src="/video/autobloccanti.mp4" poster="/video/autobloccanti.jpg" alt={VV.esterno.alt} w={432} h={768} verticale />
+            <Picture src={posa} alt={VV.esterno.altFoto} formats={['avif']} fallbackFormat="webp" widths={[400, 700]} sizes="(min-width: 1000px) 220px, 46vw" loading="lazy" class="posa" />
+          </div>
+          <figcaption><strong>{VV.esterno.t}</strong><span>{VV.esterno.d}</span></figcaption>
+        </figure>
+      </div>
     </div>
   </section>
   <section class="sec">
     <div class="wrap">
+      <div class="esempio"><PrimaDopo prima={prima} dopo={dopo} altPrima={W.altPrima} altDopo={W.altDopo} /></div>
       <div class="chips" role="group" aria-label={W.filtra}>
         {filtri.map(([k, v], i) => <button type="button" class="chip" data-f={k} aria-pressed={i === 0 ? 'true' : 'false'}>{v}</button>)}
       </div>
@@ -56,7 +78,6 @@ const mostrati = W.mostrati;
           </li>
         ))}
       </ul>
-      <p class="video">{W.video} <span class="todo">[video in arrivo dal cliente]</span></p>
     </div>
   </section>
 </Base>
@@ -70,7 +91,19 @@ const mostrati = W.mostrati;
   figure :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
   figcaption { display: flex; justify-content: space-between; gap: 8px; padding: 12px 14px; font-weight: 600; }
   .ex { font: 500 1rem var(--f-m); color: var(--fg-2); }
-  .video { margin-block-start: 32px; color: var(--fg-2); }
+  /* video veri */
+  .vid { display: grid; gap: 24px; margin-block-start: 48px; }
+  .vid-h { display: grid; gap: 12px; }
+  .vid figure { background: none; border: 0; display: grid; gap: 10px; align-content: start; }
+  .vid figcaption { display: grid; gap: 2px; padding: 0; font-weight: 400; color: var(--fg-2); }
+  .vid figcaption strong { font-size: 1.1875rem; }
+  .v-due { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .v-due :global(.posa) { width: 100%; height: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 8px; }
+  .esempio { margin-block-end: 48px; }
+  @media (min-width: 1000px) {
+    .vid { grid-template-columns: 2fr 1fr; column-gap: 32px; }
+    .vid-h { grid-column: 1 / -1; }
+  }
 </style>
 <script>
   const chips = document.querySelectorAll<HTMLButtonElement>('.chip');

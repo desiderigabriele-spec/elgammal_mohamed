@@ -8,6 +8,7 @@ import Tetto from '../components/Tetto.astro';
 import Muro from '../components/Muro.astro';
 import Apri from '../components/Apri.astro';
 import fotoApri from '../assets/servizi/chiavi-in-mano.webp';
+import fotoVideo from '../assets/lavori/appartamento-dopo.png';
 import ServiziGrid from '../components/ServiziGrid.astro';
 import Metodo from '../components/Metodo.astro';
 import Scorrevole from '../components/Scorrevole.astro';
@@ -98,10 +99,20 @@ const wa = waHref(`${T.generale.waBase} ${T.generale.dalSito}`);
   <section class="sec cantieri" id="cantieri" aria-label={H.cantieri.sopra}>
     <div class="wrap">
       <Scorrevole etichetta={H.cantieri.sopra} w="min(76%, 340px)">
+        <a class="storia vera" href={`${u('/lavori')}#video`}>
+          <Picture src={fotoVideo} alt="" style="object-position:50% 50%" formats={['avif']} fallbackFormat="webp" widths={[480, 680]} sizes="340px" loading="lazy" />
+          <div class="st-top"><span class="tag-v"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z" /></svg>{H.cantieri.video.tag}</span><span>1 / {cantieri.length + 1}</span></div>
+          <div class="st-b">
+            <h3>{H.cantieri.video.titolo}</h3>
+            <p>{H.cantieri.video.luogo}</p>
+            <p>{H.cantieri.video.lavori}</p>
+            <span class="go-v">{H.cantieri.video.cta} <span class="freccia" aria-hidden="true">→</span></span>
+          </div>
+        </a>
         {cantieri.map((c, i) => (
           <article class="storia">
             <Picture src={c.foto} alt={c.alt} formats={['avif']} fallbackFormat="webp" widths={[480, 680]} sizes="340px" loading="lazy" />
-            <div class="st-top"><span>{c.per}</span><span>{i + 1} / {cantieri.length}</span></div>
+            <div class="st-top"><span>{c.per}</span><span>{i + 2} / {cantieri.length + 1}</span></div>
             <div class="st-b">
               <h3>{c.titolo}</h3>
               <p>{c.luogo} <span class="todo">{H.cantieri.daConfermare}</span></p>
@@ -169,6 +180,11 @@ const wa = waHref(`${T.generale.waBase} ${T.generale.dalSito}`);
   .colmo path { fill: var(--bg-3); }
   .colmo .gr { fill: none; stroke: var(--accent-fill); stroke-width: 3; vector-effect: non-scaling-stroke; }
   .contatti { background: var(--bg-3); border-block-start: 0; padding-block-start: 32px; }
+  .vera { text-decoration: none; }
+  .vera:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+  .tag-v { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-fill); color: #fff; padding: 4px 8px; border-radius: 4px; }
+  .tag-v svg { width: 12px; height: 12px; fill: currentColor; }
+  .go-v { font-weight: 700; color: #fff; margin-block-start: 6px; }
   .contact { display: grid; gap: 48px; }
   @media (min-width: 1000px) { .contact { grid-template-columns: 1fr 1fr; align-items: start; } }
 </style>

@@ -181,6 +181,7 @@ const fr: Testi = {
     },
     metodo: { sopra: 'Notre méthode', titolo: 'Un chantier ', titoloForte: 'organisé', titoloFine: ' se voit dès le premier jour.', testo: 'Avant de commencer, vous savez qui vient, ce qu’il fait et dans quel ordre. Une seule personne répond de tout.' },
     cantieri: {
+      video: { tag: 'Vidéo', titolo: 'Appartement rénové', luogo: 'Milan', lavori: 'Avant et après, en vidéo', cta: 'Voir la vidéo' },
       sopra: 'Chantiers', titolo: 'De ', titoloForte: 'vrais', titoloFine: ' chantiers, avec nom et adresse.', tutti: 'Toutes nos réalisations', daConfermare: '[da confermare]',
       schede: [
         { titolo: 'Réfection de façade', alt: "Façade d'un immeuble", luogo: 'Sesto San Giovanni', lavori: "Reprise d'enduit, ratissage, peinture", per: 'Copropriété' },
@@ -289,6 +290,10 @@ const fr: Testi = {
   },
   lavori: {
     title: 'Réalisations : photos avant et après | El Gammal, entreprise de bâtiment Sesto San Giovanni',
+    video: { sopra: 'Du chantier', titolo: 'De vrais travaux, ', titoloForte: 'en vidéo', testo: "L'avant et l'après d'un de nos chantiers, et une pose en extérieur.",
+      casa: { t: "Rénovation d'un appartement", luogo: 'Milan', d: 'Avant et après : du chantier à la maison finie.', alt: 'Vidéo du chantier et de l’appartement fini' },
+      esterno: { t: 'Pavage extérieur en pavés autobloquants', d: 'Pose des pavés et compactage à la plaque vibrante.', alt: 'Vidéo du pavage : un ouvrier passe la plaque vibrante sur l’allée', altFoto: 'Pavés autobloquants gris posés à la main sur un lit de gravier' },
+      pausa: 'Mettre la vidéo en pause', play: 'Lire la vidéo' },
     description: "Photos avant et après des chantiers El Gammal : maçonnerie, ratissage, plaques de plâtre, façades et rénovations clés en main à Sesto San Giovanni, Milan et à l'étranger.",
     sopra: 'Réalisations',
     titolo: 'Avant et ',
@@ -312,7 +317,6 @@ const fr: Testi = {
       { d: "Rénovation d'appartement", alt: 'Séjour rénové' },
       { d: 'Salle de bains refaite', alt: 'Salle de bains moderne' },
     ],
-    video: 'Les vidéos des chantiers seront ajoutées ici de la même façon.',
   },
   privacy: {
     title: 'Politique de confidentialité | El Gammal, entreprise de bâtiment',

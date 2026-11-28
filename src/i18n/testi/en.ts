@@ -181,6 +181,7 @@ const en: Testi = {
     },
     metodo: { sopra: 'How we work', titolo: 'You can tell an ', titoloForte: 'organised', titoloFine: ' site from day one.', testo: 'Before we start you know who is coming, what they will do and in what order. One person answers for everything.' },
     cantieri: {
+      video: { tag: 'Video', titolo: 'Renovated apartment', luogo: 'Milan', lavori: 'Before and after, on video', cta: 'Watch the video' },
       sopra: 'Our sites', titolo: '', titoloForte: 'Real', titoloFine: ' jobs, with name and address.', tutti: 'All our work', daConfermare: '[da confermare]',
       schede: [
         { titolo: 'Facade renovation', alt: 'Facade of an apartment building', luogo: 'Sesto San Giovanni', lavori: 'Plaster repair, skimming, painting', per: 'Apartment building' },
@@ -289,6 +290,10 @@ const en: Testi = {
   },
   lavori: {
     title: 'Our work: before and after photos | El Gammal, building company Sesto San Giovanni',
+    video: { sopra: 'From the site', titolo: 'Real work, ', titoloForte: 'on video', testo: 'The before and after of one of our sites, and an outdoor paving job.',
+      casa: { t: 'Renovation of an apartment', luogo: 'Milan', d: 'Before and after: from building site to finished home.', alt: 'Video of the building site and the finished apartment' },
+      esterno: { t: 'Outdoor paving with interlocking blocks', d: 'Laying the blocks and compacting them with the plate compactor.', alt: 'Video of the paving: a worker runs the plate compactor over the path', altFoto: 'Grey interlocking paving blocks laid by hand on a gravel bed' },
+      pausa: 'Pause the video', play: 'Play the video' },
     description: 'Before and after photos of El Gammal jobs: masonry, skimming, drywall, facades and turnkey renovations in Sesto San Giovanni, Milan and abroad.',
     sopra: 'Our work',
     titolo: 'Before and ',
@@ -312,7 +317,6 @@ const en: Testi = {
       { d: 'Apartment renovation', alt: 'Renovated living room' },
       { d: 'New bathroom', alt: 'Modern bathroom' },
     ],
-    video: 'Videos from our sites will be added here in the same way.',
   },
   privacy: {
     title: 'Privacy policy | El Gammal, building company',

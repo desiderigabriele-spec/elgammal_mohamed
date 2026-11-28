@@ -181,6 +181,7 @@ const it = {
     },
     metodo: { sopra: 'Come lavoriamo', titolo: 'Un cantiere ', titoloForte: 'organizzato', titoloFine: ' si vede dal primo giorno.', testo: 'Prima di iniziare sai chi viene, cosa fa e in che ordine. Una persona sola risponde per tutto.' },
     cantieri: {
+      video: { tag: 'Video', titolo: 'Appartamento ristrutturato', luogo: 'Milano', lavori: 'Prima e dopo, in video', cta: 'Guarda il video' },
       sopra: 'Cantieri', titolo: 'Lavori ', titoloForte: 'veri', titoloFine: ', con nome e indirizzo.', tutti: 'Tutti i lavori', daConfermare: '[da confermare]',
       schede: [
         { titolo: 'Rifacimento facciata', alt: 'Facciata di un condominio', luogo: 'Sesto San Giovanni', lavori: 'Ripristino intonaco, rasatura, tinteggiatura', per: 'Condominio' },
@@ -289,6 +290,10 @@ const it = {
   },
   lavori: {
     title: 'Lavori eseguiti: foto prima e dopo | El Gammal, impresa edile Sesto San Giovanni',
+    video: { sopra: 'Dal cantiere', titolo: 'Lavori veri, ', titoloForte: 'in video', testo: 'Il prima e il dopo di un nostro cantiere, e una posa in esterno.',
+      casa: { t: 'Ristrutturazione di un appartamento', luogo: 'Milano', d: 'Prima e dopo: dal cantiere alla casa finita.', alt: "Video del cantiere e dell'appartamento finito" },
+      esterno: { t: 'Pavimentazione esterna in autobloccanti', d: 'Posa dei blocchetti e compattazione con la piastra vibrante.', alt: 'Video della posa degli autobloccanti: un operaio passa la piastra vibrante sul vialetto', altFoto: 'Blocchetti autobloccanti grigi posati a mano su un letto di ghiaia' },
+      pausa: 'Metti in pausa il video', play: 'Riproduci il video' },
     description: "Foto prima e dopo dei lavori di El Gammal: muratura, rasature, cartongesso, facciate e ristrutturazioni chiavi in mano a Sesto San Giovanni, Milano e all'estero.",
     sopra: 'Lavori',
     titolo: 'Prima e ',
@@ -312,7 +317,6 @@ const it = {
       { d: 'Ristrutturazione appartamento', alt: 'Soggiorno ristrutturato' },
       { d: 'Bagno rifatto', alt: 'Bagno moderno' },
     ],
-    video: 'I video dei cantieri si aggiungeranno qui, nello stesso modo.',
   },
   privacy: {
     title: 'Privacy policy | El Gammal, impresa edile',

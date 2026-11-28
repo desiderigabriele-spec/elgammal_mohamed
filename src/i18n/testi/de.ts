@@ -181,6 +181,7 @@ const de: Testi = {
     },
     metodo: { sopra: 'So arbeiten wir', titolo: 'Eine ', titoloForte: 'organisierte', titoloFine: ' Baustelle erkennt man am ersten Tag.', testo: 'Bevor wir beginnen, wissen Sie, wer kommt, was er macht und in welcher Reihenfolge. Eine Person ist für alles zuständig.' },
     cantieri: {
+      video: { tag: 'Video', titolo: 'Renovierte Wohnung', luogo: 'Mailand', lavori: 'Vorher und nachher, im Video', cta: 'Video ansehen' },
       sopra: 'Baustellen', titolo: '', titoloForte: 'Echte', titoloFine: ' Aufträge, mit Name und Adresse.', tutti: 'Alle Referenzen', daConfermare: '[da confermare]',
       schede: [
         { titolo: 'Fassadenerneuerung', alt: 'Fassade eines Mehrfamilienhauses', luogo: 'Sesto San Giovanni', lavori: 'Putzsanierung, Spachteln, Anstrich', per: 'Hausgemeinschaft' },
@@ -289,6 +290,10 @@ const de: Testi = {
   },
   lavori: {
     title: 'Referenzen: Vorher-Nachher-Fotos | El Gammal, Bauunternehmen Sesto San Giovanni',
+    video: { sopra: 'Von der Baustelle', titolo: 'Echte Arbeiten, ', titoloForte: 'im Video', testo: 'Vorher und nachher auf einer unserer Baustellen, und eine Pflasterung im Außenbereich.',
+      casa: { t: 'Renovierung einer Wohnung', luogo: 'Mailand', d: 'Vorher und nachher: von der Baustelle zur fertigen Wohnung.', alt: 'Video der Baustelle und der fertigen Wohnung' },
+      esterno: { t: 'Außenpflaster aus Verbundsteinen', d: 'Verlegen der Steine und Verdichten mit der Rüttelplatte.', alt: 'Video der Pflasterung: ein Arbeiter fährt mit der Rüttelplatte über den Weg', altFoto: 'Graue Verbundpflastersteine, von Hand auf ein Kiesbett gelegt' },
+      pausa: 'Video anhalten', play: 'Video abspielen' },
     description: 'Vorher-Nachher-Fotos der Arbeiten von El Gammal: Mauerwerk, Spachteln, Trockenbau, Fassaden und Komplettrenovierungen in Sesto San Giovanni, Mailand und im Ausland.',
     sopra: 'Referenzen',
     titolo: 'Vorher und ',
@@ -312,7 +317,6 @@ const de: Testi = {
       { d: 'Wohnungsrenovierung', alt: 'Renoviertes Wohnzimmer' },
       { d: 'Neues Bad', alt: 'Modernes Bad' },
     ],
-    video: 'Videos von unseren Baustellen kommen hier auf die gleiche Weise hinzu.',
   },
   privacy: {
     title: 'Datenschutzerklärung | El Gammal, Bauunternehmen',

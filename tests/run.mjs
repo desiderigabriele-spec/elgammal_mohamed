@@ -236,6 +236,24 @@ for (const [nomeDev, opt] of [['telefono', MOBILE], ['computer', DESKTOP]]) {
   await ctx.close();
 }
 
+{
+  const ctx = await b.newContext(DESKTOP);
+  await ctx.addInitScript(CONSENSO(false));
+  const p = await ctx.newPage();
+  await p.goto(BASE + '/lavori');
+  await p.evaluate(() => scrollTo({ top: document.querySelector('#video').getBoundingClientRect().top + scrollY - 90, behavior: 'instant' }));
+  await p.waitForTimeout(2500);
+  const v = p.locator('[data-vl] video').first();
+  check(await v.evaluate((x) => !x.paused && x.muted), 'lavori: il video parte da solo, senza audio, quando si vede');
+  await p.locator('[data-vl] .pp').first().click(); await p.waitForTimeout(300);
+  check(await v.evaluate((x) => x.paused), 'lavori: il tasto pausa ferma il video');
+  await v.evaluate((x) => { x.currentTime = 15; }); await p.waitForTimeout(400);
+  check(await p.evaluate(() => document.querySelector('[data-vl]').classList.contains('dopo')), 'lavori: l\'etichetta passa da Prima a Dopo');
+  await p.goto(BASE + '/');
+  check(await p.locator('a.storia.vera').getAttribute('href') === '/lavori#video', 'home: la scheda del video porta ai lavori veri');
+  await ctx.close();
+}
+
 await b.close();
 console.log(`\nRisultato: ${ok} superate, ${ko} fallite`);
 process.exit(ko ? 1 : 0);

@@ -1,0 +1,64 @@
+---
+// Video di un lavoro vero: parte da solo (muto) quando è sullo schermo, si ferma quando esce.
+// Tasto pausa/riproduci sempre visibile. Chi chiede meno movimento lo fa partire a mano.
+// Se "cambio" è indicato, l'etichetta passa da "Prima" a "Dopo" a quel secondo del video.
+import { linguaDi } from '../i18n/lingue';
+import { t as testi } from '../i18n/testi';
+interface Props { src: string; poster: string; alt: string; w: number; h: number; cambio?: number; verticale?: boolean }
+const { src, poster, alt, w, h, cambio, verticale = false } = Astro.props;
+const T = testi(linguaDi(Astro));
+const V = T.lavori.video;
+const B = T.primaDopo;
+---
+<div class:list={['vl', { verticale }]} data-vl data-cambio={cambio}>
+  <video muted playsinline loop preload="none" poster={poster} width={w} height={h} aria-label={alt}>
+    <source src={src} type="video/mp4" />
+  </video>
+  {cambio !== undefined && (
+    <span class="et" aria-hidden="true"><span class="e-p">{B.prima}</span><span class="e-d">{B.dopo}</span></span>
+  )}
+  {cambio !== undefined && <span class="bar" aria-hidden="true"><i></i></span>}
+  <button type="button" class="pp" aria-label={V.play} data-play={V.play} data-pausa={V.pausa}>
+    <svg class="i-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z" /></svg>
+    <svg class="i-pausa" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4h4v12H5zM11 4h4v12h-4z" /></svg>
+  </button>
+</div>
+
+<style>
+  .vl { position: relative; border-radius: 8px; overflow: hidden; background: #1f2427; aspect-ratio: 16 / 9; }
+  .vl.verticale { aspect-ratio: 9 / 16; }
+  video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .et { position: absolute; inset-inline-start: 12px; inset-block-start: 12px; display: inline-flex; border-radius: 6px; overflow: hidden; font: 500 1rem/1 var(--f-m); letter-spacing: 0.06em; text-transform: uppercase; }
+  .et span { padding: 8px 12px; background: rgba(31, 36, 39, 0.72); color: rgba(255, 255, 255, 0.75); transition: background 0.3s, color 0.3s; }
+  .vl:not(.dopo) .e-p, .vl.dopo .e-d { background: var(--accent-fill); color: #fff; }
+  .bar { position: absolute; inset-inline: 0; inset-block-end: 0; height: 4px; background: rgba(255, 255, 255, 0.25); }
+  .bar i { position: absolute; inset-block: 0; inset-inline-start: 0; width: var(--t, 0%); background: var(--accent-fill); }
+  .pp { position: absolute; inset-inline-end: 12px; inset-block-end: 14px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(31, 36, 39, 0.78); color: #fff; display: grid; place-items: center; cursor: pointer; }
+  .pp svg { width: 18px; height: 18px; fill: currentColor; }
+  .pp .i-pausa, .vl.va .pp .i-play { display: none; }
+  .vl.va .pp .i-pausa { display: block; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-vl]').forEach((box) => {
+    const v = box.querySelector('video')!;
+    const b = box.querySelector<HTMLButtonElement>('.pp')!;
+    const cambio = box.dataset.cambio ? Number(box.dataset.cambio) : null;
+    const ridotto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let fermatoDaTe = ridotto;
+    const stato = () => { const va = !v.paused; box.classList.toggle('va', va); b.setAttribute('aria-label', va ? b.dataset.pausa! : b.dataset.play!); };
+    v.addEventListener('play', stato); v.addEventListener('pause', stato);
+    if (cambio !== null) v.addEventListener('timeupdate', () => {
+      box.classList.toggle('dopo', v.currentTime >= cambio);
+      box.style.setProperty('--t', (v.currentTime / (v.duration || 1)) * 100 + '%');
+    });
+    b.addEventListener('click', () => { if (v.paused) { fermatoDaTe = false; v.play().catch(() => {}); } else { fermatoDaTe = true; v.pause(); } });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((e) => {
+        const dentro = e.some((x) => x.isIntersecting);
+        if (dentro && !fermatoDaTe) v.play().catch(() => {});
+        if (!dentro && !v.paused) v.pause();
+      }, { threshold: 0.5 }).observe(box);
+    }
+  });
+</script>
