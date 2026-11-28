@@ -172,7 +172,7 @@ const fr: Testi = {
     apri: { sopra: 'Nos travaux', titolo: 'Entrez dans la maison' },
     perChi: {
       sopra: 'Pour qui nous travaillons', titolo: 'Aucun chantier ', titoloForte: 'trop petit', testo: "Nous travaillons pour les particuliers, les copropriétés et les entreprises. Il n'y a pas de montant minimum.",
-      nota: "Photos d'exemple : elles seront remplacées par de vrais chantiers.",
+      nota: "Images d'illustration.",
       schede: [
         { tag: 'Particuliers', t: 'Votre logement', alt: 'Séjour rénové et lumineux', li: ['Appartements à remettre en état avant un emménagement', 'Une pièce, une salle de bains, un mur', 'Rénovations complètes'], cta: 'Demander une visite' },
         { tag: 'Copropriétés et syndics', t: 'Les parties communes', alt: "Façade d'un immeuble avec balcons", li: ['Façades, cages d’escalier et halls', "Un devis clair à présenter en assemblée", 'Entreprise assurée, personnel formé à la sécurité'], cta: 'Voir les façades' },

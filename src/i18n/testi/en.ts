@@ -172,7 +172,7 @@ const en: Testi = {
     apri: { sopra: 'Our work', titolo: 'Step inside' },
     perChi: {
       sopra: 'Who we work for', titolo: 'No job is ', titoloForte: 'too small', testo: 'We work for private clients, apartment buildings and businesses. There is no minimum amount.',
-      nota: 'Sample photos: they will be replaced with real jobs.',
+      nota: 'Illustrative images.',
       schede: [
         { tag: 'Private clients', t: 'Your home', alt: 'Bright renovated living room', li: ['Apartments to fix up before moving in', 'One room, one bathroom, one wall', 'Complete renovations'], cta: 'Ask for a site visit' },
         { tag: 'Buildings and managers', t: 'Common areas', alt: 'Facade of an apartment building with balconies', li: ['Facades, stairwells and entrance halls', 'A clear quote to take to the residents’ meeting', 'Insured company, staff trained in safety'], cta: 'See facades' },

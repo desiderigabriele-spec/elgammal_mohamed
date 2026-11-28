@@ -172,7 +172,7 @@ const de: Testi = {
     apri: { sopra: 'Unsere Arbeiten', titolo: 'Treten Sie ein' },
     perChi: {
       sopra: 'Für wen wir arbeiten', titolo: 'Kein Auftrag ist ', titoloForte: 'zu klein', testo: 'Wir arbeiten für Privatkunden, Hausgemeinschaften und Unternehmen. Es gibt keinen Mindestbetrag.',
-      nota: 'Beispielfotos: Sie werden durch echte Aufträge ersetzt.',
+      nota: 'Beispielbilder.',
       schede: [
         { tag: 'Privatkunden', t: 'Ihr Zuhause', alt: 'Helles renoviertes Wohnzimmer', li: ['Wohnungen, die vor dem Einzug hergerichtet werden', 'Ein Zimmer, ein Bad, eine Wand', 'Komplette Renovierungen'], cta: 'Besichtigung anfragen' },
         { tag: 'Hausgemeinschaften und Verwalter', t: 'Gemeinschaftsflächen', alt: 'Fassade eines Mehrfamilienhauses mit Balkonen', li: ['Fassaden, Treppenhäuser und Eingangshallen', 'Ein klares Angebot für die Eigentümerversammlung', 'Versichertes Unternehmen, Personal mit Sicherheitsschulung'], cta: 'Fassaden ansehen' },

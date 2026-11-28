@@ -172,7 +172,7 @@ const it = {
     apri: { sopra: 'I nostri lavori', titolo: 'Entra in casa' },
     perChi: {
       sopra: 'Per chi lavoriamo', titolo: 'Nessun lavoro ', titoloForte: 'troppo piccolo', testo: "Lavoriamo per privati, condomini e aziende. Non c'è un importo minimo.",
-      nota: 'Foto di esempio: verranno sostituite con i lavori veri.',
+      nota: 'Immagini di esempio.',
       schede: [
         { tag: 'Privati', t: 'La tua casa', alt: 'Soggiorno ristrutturato e luminoso', li: ['Appartamenti da sistemare prima del trasloco', 'Una stanza, un bagno, una parete', 'Ristrutturazioni complete'], cta: 'Chiedi un sopralluogo' },
         { tag: 'Condomini e amministratori', t: 'Le parti comuni', alt: 'Facciata di un condominio con balconi', li: ['Facciate, scale e androni', 'Preventivo chiaro da portare in assemblea', 'Impresa assicurata, personale formato sulla sicurezza'], cta: 'Vedi le facciate' },
