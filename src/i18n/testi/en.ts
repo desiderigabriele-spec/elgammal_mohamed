@@ -293,7 +293,7 @@ const en: Testi = {
     video: { sopra: 'From the site', titolo: 'Real work, ', titoloForte: 'on video', testo: 'The before and after of one of our sites, and an outdoor paving job.',
       casa: { t: 'Renovation of an apartment', luogo: 'Milan', d: 'Before and after: from building site to finished home.', alt: 'Video of the building site and the finished apartment' },
       esterno: { t: 'Outdoor paving with interlocking blocks', d: 'Laying the blocks and compacting them with the plate compactor.', alt: 'Video of the paving: a worker runs the plate compactor over the path', altFoto: 'Grey interlocking paving blocks laid by hand on a gravel bed' },
-      pausa: 'Pause the video', play: 'Play the video' },
+      pausa: 'Pause the video', play: 'Play the video', audioSi: 'Turn sound on', audioNo: 'Turn sound off' },
     description: 'Before and after photos of El Gammal jobs: masonry, skimming, drywall, facades and turnkey renovations in Sesto San Giovanni, Milan and abroad.',
     sopra: 'Our work',
     titolo: 'Before and ',

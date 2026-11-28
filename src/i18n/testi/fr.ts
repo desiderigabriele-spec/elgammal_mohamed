@@ -293,7 +293,7 @@ const fr: Testi = {
     video: { sopra: 'Du chantier', titolo: 'De vrais travaux, ', titoloForte: 'en vidéo', testo: "L'avant et l'après d'un de nos chantiers, et une pose en extérieur.",
       casa: { t: "Rénovation d'un appartement", luogo: 'Milan', d: 'Avant et après : du chantier à la maison finie.', alt: 'Vidéo du chantier et de l’appartement fini' },
       esterno: { t: 'Pavage extérieur en pavés autobloquants', d: 'Pose des pavés et compactage à la plaque vibrante.', alt: 'Vidéo du pavage : un ouvrier passe la plaque vibrante sur l’allée', altFoto: 'Pavés autobloquants gris posés à la main sur un lit de gravier' },
-      pausa: 'Mettre la vidéo en pause', play: 'Lire la vidéo' },
+      pausa: 'Mettre la vidéo en pause', play: 'Lire la vidéo', audioSi: 'Activer le son', audioNo: 'Couper le son' },
     description: "Photos avant et après des chantiers El Gammal : maçonnerie, ratissage, plaques de plâtre, façades et rénovations clés en main à Sesto San Giovanni, Milan et à l'étranger.",
     sopra: 'Réalisations',
     titolo: 'Avant et ',

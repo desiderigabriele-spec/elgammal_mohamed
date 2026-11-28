@@ -249,6 +249,9 @@ for (const [nomeDev, opt] of [['telefono', MOBILE], ['computer', DESKTOP]]) {
   check(await v.evaluate((x) => x.paused), 'lavori: il tasto pausa ferma il video');
   await v.evaluate((x) => { x.currentTime = 15; }); await p.waitForTimeout(400);
   check(await p.evaluate(() => document.querySelector('[data-vl]').classList.contains('dopo')), 'lavori: l\'etichetta passa da Prima a Dopo');
+  await p.locator('[data-vl] .au').first().click(); await p.waitForTimeout(300);
+  check(await v.evaluate((x) => !x.muted && !x.paused), 'lavori: il tasto audio accende la musica');
+  check(await v.evaluate((x) => { const vi = x; return vi.videoWidth >= 1280 || vi.currentSrc.includes('-sm'); }), 'lavori: video in alta qualità');
   await p.goto(BASE + '/');
   check(await p.locator('a.storia.vera').getAttribute('href') === '/lavori#video', 'home: la scheda del video porta ai lavori veri');
   await ctx.close();

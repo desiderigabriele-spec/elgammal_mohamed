@@ -293,7 +293,7 @@ const de: Testi = {
     video: { sopra: 'Von der Baustelle', titolo: 'Echte Arbeiten, ', titoloForte: 'im Video', testo: 'Vorher und nachher auf einer unserer Baustellen, und eine Pflasterung im Außenbereich.',
       casa: { t: 'Renovierung einer Wohnung', luogo: 'Mailand', d: 'Vorher und nachher: von der Baustelle zur fertigen Wohnung.', alt: 'Video der Baustelle und der fertigen Wohnung' },
       esterno: { t: 'Außenpflaster aus Verbundsteinen', d: 'Verlegen der Steine und Verdichten mit der Rüttelplatte.', alt: 'Video der Pflasterung: ein Arbeiter fährt mit der Rüttelplatte über den Weg', altFoto: 'Graue Verbundpflastersteine, von Hand auf ein Kiesbett gelegt' },
-      pausa: 'Video anhalten', play: 'Video abspielen' },
+      pausa: 'Video anhalten', play: 'Video abspielen', audioSi: 'Ton einschalten', audioNo: 'Ton ausschalten' },
     description: 'Vorher-Nachher-Fotos der Arbeiten von El Gammal: Mauerwerk, Spachteln, Trockenbau, Fassaden und Komplettrenovierungen in Sesto San Giovanni, Mailand und im Ausland.',
     sopra: 'Referenzen',
     titolo: 'Vorher und ',

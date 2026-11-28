@@ -293,7 +293,7 @@ const it = {
     video: { sopra: 'Dal cantiere', titolo: 'Lavori veri, ', titoloForte: 'in video', testo: 'Il prima e il dopo di un nostro cantiere, e una posa in esterno.',
       casa: { t: 'Ristrutturazione di un appartamento', luogo: 'Milano', d: 'Prima e dopo: dal cantiere alla casa finita.', alt: "Video del cantiere e dell'appartamento finito" },
       esterno: { t: 'Pavimentazione esterna in autobloccanti', d: 'Posa dei blocchetti e compattazione con la piastra vibrante.', alt: 'Video della posa degli autobloccanti: un operaio passa la piastra vibrante sul vialetto', altFoto: 'Blocchetti autobloccanti grigi posati a mano su un letto di ghiaia' },
-      pausa: 'Metti in pausa il video', play: 'Riproduci il video' },
+      pausa: 'Metti in pausa il video', play: 'Riproduci il video', audioSi: "Attiva l'audio", audioNo: "Togli l'audio" },
     description: "Foto prima e dopo dei lavori di El Gammal: muratura, rasature, cartongesso, facciate e ristrutturazioni chiavi in mano a Sesto San Giovanni, Milano e all'estero.",
     sopra: 'Lavori',
     titolo: 'Prima e ',
