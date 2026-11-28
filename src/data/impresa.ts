@@ -18,7 +18,7 @@ export const impresa = {
   geo: { lat: 45.5333, lng: 9.2333 },
   telefono: '+39 320 401 6055' as string | null, // chiamate e WhatsApp (niente SMS)
   whatsapp: '393204016055' as string | null, // solo cifre con prefisso
-  email: null as string | null,
+  email: 'info@elgammal.it' as string | null,
   piva: '04787430968' as string | null, // visura camerale, Registro Imprese Milano Monza Brianza Lodi
   rea: 'MI-1771917',
   googleBusiness: null as string | null, // link alla scheda Google, quando esiste
