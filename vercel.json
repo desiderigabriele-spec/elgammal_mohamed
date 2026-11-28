@@ -3,6 +3,15 @@
   "trailingSlash": false,
   "headers": [
     {
+      "source": "/video/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=2592000"
+        }
+      ]
+    },
+    {
       "source": "/_astro/(.*)",
       "headers": [
         {
@@ -46,6 +55,19 @@
           "value": "public, max-age=604800, stale-while-revalidate=2592000"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "elgammalmohamed.vercel.app"
+        }
+      ],
+      "destination": "https://elgammal.it/:path*",
+      "permanent": true
     }
   ]
 }

@@ -2,9 +2,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Indirizzo pubblico del sito: cambiarlo quando c'è il dominio definitivo
+// Indirizzo pubblico del sito: il dominio definitivo (elgammal.eu e www reindirizzano qui)
 // (oppure impostare SITE_URL su Vercel).
-const SITE = process.env.SITE_URL || 'https://elgammalmohamed.vercel.app';
+const SITE = process.env.SITE_URL || 'https://elgammal.it';
 
 export default defineConfig({
   site: SITE,
