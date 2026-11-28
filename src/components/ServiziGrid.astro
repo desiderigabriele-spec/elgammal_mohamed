@@ -26,14 +26,18 @@ const servizi = serviziIn(l);
   ))}
 </Scorrevole>
 <style>
-  .card { display: grid; grid-template-rows: auto 1fr; background: var(--bg-2); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; text-decoration: none; transition: border-color .2s; }
-  .card:hover { border-color: var(--bronze); }
-  .f { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #2a2724; }
-  .f img, .f :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .tag { position: absolute; inset-inline-end: 8px; inset-block-start: 8px; background: rgba(17,20,22,.75); color: #eceae6; font: 500 1rem/1.2 var(--f-m); padding: 2px 8px; border-radius: 4px; }
+  /* schede con la foto a forma di casetta (tetto a punta) */
+  .card { display: grid; grid-template-rows: auto 1fr; background: var(--bg-2); border-radius: 6px; overflow: hidden; text-decoration: none; color: var(--fg); transition: transform .25s var(--mech), background .2s; }
+  .card:hover { transform: translateY(-4px); }
+  .card:focus-visible { outline-offset: 4px; }
+  .f { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg-3); clip-path: polygon(50% 0, 100% 20%, 100% 100%, 0 100%, 0 20%); }
+  .f img, .f :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s var(--mech); }
+  .card:hover .f :global(img) { transform: scale(1.04); }
+  .tag { position: absolute; inset-inline-end: 8px; inset-block-end: 8px; background: rgba(17,20,22,.75); color: #f2efe9; font: 500 1rem/1.2 var(--f-m); padding: 2px 8px; border-radius: 4px; }
   .b { padding: 16px 20px 24px; display: grid; gap: 8px; align-content: start; }
-  .n { font: 500 1rem/1 var(--f-m); color: var(--bronze); letter-spacing: .08em; }
-  h3 { font-size: 1.75rem; }
+  .n { font: 500 1rem/1 var(--f-m); color: var(--accent); letter-spacing: .08em; }
+  h3 { font-size: 1.375rem; }
   p { color: var(--fg-2); }
-  .go { color: var(--bronze); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; margin-block-start: 4px; }
+  .go { color: var(--accent); font-weight: 700; margin-block-start: 4px; }
+  @media (prefers-reduced-motion: reduce) { .card, .f :global(img) { transition: none; } .card:hover { transform: none; } }
 </style>

@@ -21,7 +21,7 @@ const D = T.dock;
   /* finché si vedono i bottoni dell'hero, i tasti tondi restano nascosti (non coprono niente) */
   .dock { transition: opacity .25s, transform .25s var(--mech), visibility .25s; }
   .dock.via { opacity: 0; visibility: hidden; transform: translateY(16px); }
-  .dock a:focus-visible { outline: 3px solid var(--bronze); outline-offset: 3px; }
+  .dock a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 </style>
 <script>
   const dock = document.querySelector<HTMLElement>('.dock');

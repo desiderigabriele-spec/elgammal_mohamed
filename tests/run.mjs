@@ -188,6 +188,54 @@ console.log('\n7 · Lingue');
   await ctx.close();
 }
 
+console.log('\n8 · Sezioni a forma di casa');
+for (const [nomeDev, opt] of [['telefono', MOBILE], ['computer', DESKTOP]]) {
+  const ctx = await b.newContext(opt);
+  await ctx.addInitScript(CONSENSO(false));
+  const p = await ctx.newPage(); const errs = [];
+  p.on('pageerror', (e) => errs.push(e.message));
+  await p.goto(BASE + '/'); await p.waitForTimeout(3000);
+  const x = await p.evaluate(() => parseFloat(getComputedStyle(document.querySelector('[data-dis]')).getPropertyValue('--x')));
+  check(x > 30 && x < 55, `${nomeDev}: nell'hero il disegno diventa la casa vera`, String(x));
+  await p.locator('#hero-cmp').focus(); await p.keyboard.press('ArrowLeft'); await p.keyboard.press('ArrowLeft');
+  const x2 = await p.evaluate(() => parseFloat(document.querySelector('[data-dis]').style.getPropertyValue('--x')));
+  check(x2 < x, `${nomeDev}: il confronto disegno/cantiere si muove anche da tastiera`, `${x} → ${x2}`);
+  // stanza 3D in una schermata
+  await p.locator('#cantiere').scrollIntoViewIfNeeded(); await p.waitForTimeout(400);
+  const alta = await p.evaluate(() => document.querySelector('#cantiere').getBoundingClientRect().height);
+  check(alta < (nomeDev === 'computer' ? 900 : 844 * 1.6), `${nomeDev}: la stanza 3D occupa circa una schermata`, String(Math.round(alta)));
+  await p.locator('[data-rng]').evaluate((r) => { r.value = '52'; r.dispatchEvent(new Event('input', { bubbles: true })); });
+  await p.waitForTimeout(2500);
+  const st = await p.evaluate(() => ({ t: document.querySelector('[data-t]').textContent, e: document.querySelector('[data-e]').textContent, src: document.querySelector('[data-img]').src }));
+  check(st.t === 'Gli intonaci' && st.e === 'Fase 5 di 8', `${nomeDev}: trascinando la barra cambia la fase`, JSON.stringify(st));
+  check(/f05[0-9]\.webp$/.test(st.src), `${nomeDev}: si vede il fotogramma giusto`, st.src);
+  await p.locator('[data-play]').click(); await p.waitForTimeout(600);
+  check(await p.evaluate(() => document.querySelector('[data-cant]').classList.contains('va')), `${nomeDev}: "Guarda" fa partire la trasformazione`);
+  await p.locator('[data-play]').click();
+  // tetto, muro, casa che si apre
+  await p.locator('#servizi').scrollIntoViewIfNeeded(); await p.waitForTimeout(400);
+  const tetto = await p.evaluate(() => ({ d: document.querySelector('[data-coppi-s]').getAttribute('d'), w: +document.querySelector('[data-cs]').getAttribute('width') }));
+  check(tetto.d.length > 10 && tetto.w > 100, `${nomeDev}: il tetto con i coppi è disegnato`, JSON.stringify(tetto));
+  await p.evaluate(() => scrollTo({ top: document.querySelector('#per-chi').getBoundingClientRect().top + scrollY - 100, behavior: 'instant' })); await p.waitForTimeout(400);
+  check(await p.evaluate(() => getComputedStyle(document.querySelector('[data-muro]')).getPropertyValue('--p3').trim() === '1'), `${nomeDev}: il muro in sezione è completo`);
+  await p.evaluate(() => { const a = document.querySelector('[data-apri]'); scrollTo({ top: a.getBoundingClientRect().top + scrollY + a.offsetHeight - innerHeight, behavior: 'instant' }); }); await p.waitForTimeout(500);
+  const fin = p.locator('[data-apri] .fin a');
+  check(await p.evaluate(() => parseFloat(getComputedStyle(document.querySelector('[data-apri] .fin')).opacity) > 0.95), `${nomeDev}: la casa si apre e mostra i lavori`);
+  await fin.click(); await p.waitForURL('**/lavori');
+  check(true, `${nomeDev}: dalla casa aperta si va a tutti i lavori`);
+  check(errs.length === 0, `${nomeDev}: nessun errore`, errs.join(' | '));
+  await ctx.close();
+}
+{
+  const ctx = await b.newContext({ ...MOBILE, reducedMotion: 'reduce' });
+  await ctx.addInitScript(CONSENSO(false));
+  const p = await ctx.newPage();
+  await p.goto(BASE + '/'); await p.waitForTimeout(500);
+  const r = await p.evaluate(() => ({ apri: document.querySelector('[data-apri]').offsetHeight, muro: getComputedStyle(document.querySelector('[data-muro]')).getPropertyValue('--p3').trim(), x: parseFloat(document.querySelector('[data-dis]').style.getPropertyValue('--x')) }));
+  check(r.apri < 900 && r.muro === '1' && r.x === 42, 'chi chiede meno movimento vede tutto subito, fermo', JSON.stringify(r));
+  await ctx.close();
+}
+
 await b.close();
 console.log(`\nRisultato: ${ok} superate, ${ko} fallite`);
 process.exit(ko ? 1 : 0);

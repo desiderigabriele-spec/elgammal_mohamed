@@ -1,0 +1,89 @@
+---
+// Passaggio "Il tetto": la sezione scura che segue sale a punta come una falda.
+// Sulle due falde una fila di coppi (texture vera); mentre si scorre, i coppi si posano dalla gronda fino al colmo.
+// L'SVG viene ridisegnato in pixel veri dallo script, così le tegole non si deformano.
+import { getImage } from 'astro:assets';
+import coppi from '../assets/casa/coppi.webp';
+interface Props { colore?: string }
+const { colore = 'var(--scuro)' } = Astro.props;
+const tex = await getImage({ src: coppi, format: 'webp', width: 384 });
+const id = 'coppi-' + Math.random().toString(36).slice(2, 7);
+---
+<div class="tetto" data-tetto aria-hidden="true" style={`--falda:${colore}`}>
+  <svg viewBox="0 0 1440 200" preserveAspectRatio="none" focusable="false">
+    <defs>
+      <pattern id={`${id}-s`} patternUnits="userSpaceOnUse" width="120" height="120" data-pat="s"><image href={tex.src} width="120" height="120" preserveAspectRatio="none" /></pattern>
+      <pattern id={`${id}-d`} patternUnits="userSpaceOnUse" width="120" height="120" data-pat="d"><image href={tex.src} width="120" height="120" preserveAspectRatio="none" /></pattern>
+      <clipPath id={`${id}-cs`}><rect data-cs x="0" y="0" width="720" height="200" /></clipPath>
+      <clipPath id={`${id}-cd`}><rect data-cd x="720" y="0" width="720" height="200" /></clipPath>
+    </defs>
+    <path class="falda" data-falda d="M0 200 L720 24 L1440 200Z" />
+    <g clip-path={`url(#${id}-cs)`}><path class="ombra" data-ombra-s d="" /><path data-coppi-s fill={`url(#${id}-s)`} d="" /></g>
+    <g clip-path={`url(#${id}-cd)`}><path class="ombra" data-ombra-d d="" /><path data-coppi-d fill={`url(#${id}-d)`} d="" /></g>
+  </svg>
+</div>
+
+<style>
+  .tetto { position: relative; height: clamp(96px, 15vw, 220px); margin-block-start: 48px; margin-block-end: -1px; overflow: hidden; }
+  .tetto svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .falda { fill: var(--falda); }
+  .ombra { fill: rgba(0, 0, 0, 0.28); }
+</style>
+
+<script>
+  // disegna il tetto alla misura reale e posa i coppi mentre si scorre
+  document.querySelectorAll<HTMLElement>('[data-tetto]').forEach((box) => {
+    const svg = box.querySelector('svg')!;
+    const q = <T extends Element>(s: string) => box.querySelector<T>(s)!;
+    const falda = q<SVGPathElement>('[data-falda]');
+    const cs = q<SVGRectElement>('[data-cs]'), cd = q<SVGRectElement>('[data-cd]');
+    const ps = q<SVGPathElement>('[data-coppi-s]'), pd = q<SVGPathElement>('[data-coppi-d]');
+    const os = q<SVGPathElement>('[data-ombra-s]'), od = q<SVGPathElement>('[data-ombra-d]');
+    const pats = box.querySelector('[data-pat="s"]')!, patd = box.querySelector('[data-pat="d"]')!;
+    const ridotto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let W = 0, H = 0;
+    const disegna = () => {
+      W = box.clientWidth; H = box.clientHeight;
+      if (!W || !H) return;
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+      const s = Math.max(18, Math.min(40, W * 0.028)); // spessore della fila di coppi
+      const cx = W / 2;
+      let ang = Math.atan2(H, cx);
+      const top = s / Math.cos(ang) + 2;
+      ang = Math.atan2(H - top, cx); // pendenza della falda
+      const sv = s / Math.cos(ang); // spessore misurato in verticale
+      const sporto = 40; // la gronda esce oltre il bordo
+      const yE = H + sporto * Math.tan(ang);
+      falda.setAttribute('d', `M${-sporto} ${yE} L${cx} ${top} L${W + sporto} ${yE}Z`);
+      // fila di coppi sopra la falda, tagliata in verticale al colmo
+      ps.setAttribute('d', `M${-sporto} ${yE} L${cx} ${top} L${cx} ${top - sv} L${-sporto} ${yE - sv}Z`);
+      pd.setAttribute('d', `M${W + sporto} ${yE} L${cx} ${top} L${cx} ${top - sv} L${W + sporto} ${yE - sv}Z`);
+      // ombra sottile sotto i coppi
+      const o = 4;
+      os.setAttribute('d', `M${-sporto} ${yE + o} L${cx} ${top + o / Math.cos(ang)} L${cx} ${top} L${-sporto} ${yE}Z`);
+      od.setAttribute('d', `M${W + sporto} ${yE + o} L${cx} ${top + o / Math.cos(ang)} L${cx} ${top} L${W + sporto} ${yE}Z`);
+      // le tegole seguono la pendenza: righe di coppi che scendono verso la gronda
+      const deg = (ang * 180) / Math.PI;
+      const t = s * 2.2;
+      [pats, patd].forEach((p) => { p.setAttribute('width', String(t)); p.setAttribute('height', String(t)); p.querySelector('image')!.setAttribute('width', String(t)); p.querySelector('image')!.setAttribute('height', String(t)); });
+      pats.setAttribute('patternTransform', `rotate(${-deg + 90} ${cx} ${top})`);
+      patd.setAttribute('patternTransform', `rotate(${deg - 90} ${cx} ${top})`);
+      scorri();
+    };
+    const scorri = () => {
+      if (!W) return;
+      const r = box.getBoundingClientRect();
+      const k = ridotto ? 1 : Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight * 0.6)));
+      const e = 1 - Math.pow(1 - k, 2);
+      const meta = W / 2 + 60;
+      cs.setAttribute('x', '-60'); cs.setAttribute('width', String(meta * e)); cs.setAttribute('height', String(H + 100)); cs.setAttribute('y', '-50');
+      cd.setAttribute('x', String(W + 60 - meta * e)); cd.setAttribute('width', String(meta * e)); cd.setAttribute('height', String(H + 100)); cd.setAttribute('y', '-50');
+    };
+    let att = false;
+    const giro = () => { if (att) return; att = true; requestAnimationFrame(() => { att = false; scorri(); }); };
+    disegna();
+    new ResizeObserver(disegna).observe(box);
+    addEventListener('scroll', giro, { passive: true });
+  });
+</script>

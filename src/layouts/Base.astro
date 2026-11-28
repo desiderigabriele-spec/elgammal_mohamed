@@ -9,9 +9,8 @@ import Benvenuto from '../components/Benvenuto.astro';
 import { serviziIn } from '../data/servizi-lingue';
 import { lingue, codici, linguaDi, percorso, percorsoNeutro, linguaPredefinita } from '../i18n/lingue';
 import { t as testi } from '../i18n/testi';
-import fTitoli600 from '@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal.woff2?url';
-import fTitoli800 from '@fontsource/barlow-condensed/files/barlow-condensed-latin-800-normal.woff2?url';
-import fTesto400 from '@fontsource/barlow/files/barlow-latin-400-normal.woff2?url';
+import fTitoli800 from '@fontsource/archivo/files/archivo-latin-800-normal.woff2?url';
+import fTesto400 from '@fontsource/archivo/files/archivo-latin-400-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -70,7 +69,6 @@ const blocks = [business, ...jsonld];
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
-    <link rel="preload" href={fTitoli600} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={fTitoli800} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={fTesto400} as="font" type="font/woff2" crossorigin />
     <meta name="description" content={description} />
@@ -78,7 +76,7 @@ const blocks = [business, ...jsonld];
     {!noindex && alternative.map((a) => <link rel="alternate" hreflang={a.c} href={a.href} />)}
     {!noindex && <link rel="alternate" hreflang="x-default" href={alternative.find((a) => a.c === linguaPredefinita)!.href} />}
     {noindex && <meta name="robots" content="noindex, follow" />}
-    <meta name="theme-color" content="#1F2326" />
+    <meta name="theme-color" content="#f2efe9" />
     <link rel="icon" href="/icons/favicon.ico" sizes="any" />
     <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />

@@ -1,41 +1,40 @@
-@import '@fontsource/barlow-condensed/600.css';
-@import '@fontsource/barlow-condensed/800.css';
-@import '@fontsource/barlow/400.css';
-@import '@fontsource/barlow/600.css';
-@import '@fontsource/barlow/700.css';
+@import '@fontsource/archivo/latin-400.css';
+@import '@fontsource/archivo/latin-600.css';
+@import '@fontsource/archivo/latin-700.css';
+@import '@fontsource/archivo/latin-800.css';
 @import '@fontsource/ibm-plex-mono/500.css';
 
 /* Caratteri di riserva con misure simili: evitano che la pagina "salti" quando arrivano i caratteri veri */
-@font-face { font-family: 'Barlow Condensed Riserva'; src: local('Arial Narrow'), local('ArialNarrow'), local('Roboto Condensed'), local('Arial'); size-adjust: 80%; ascent-override: 100%; descent-override: 25%; }
-@font-face { font-family: 'Barlow Riserva'; src: local('Arial'), local('Roboto'), local('Helvetica'); size-adjust: 96%; ascent-override: 100%; descent-override: 20%; }
+@font-face { font-family: 'Archivo Riserva'; src: local('Arial'), local('Roboto'), local('Helvetica'); size-adjust: 103%; ascent-override: 88%; descent-override: 22%; }
 
-/* Marchio El Gammal · direzione B "Strato per strato".
-   Colori dal logo. Fondo chiaro color pietra; il bronzo scuro è per i testi, quello chiaro per i fondi dei bottoni.
+/* Marchio El Gammal · "Sotto lo stesso tetto".
+   Antracite e rosso coppo (il colore delle tegole) su fondo carta chiaro.
+   --accent è il rosso per i testi (contrasto alto anche sul fondo pietra), --accent-fill per i fondi con testo bianco.
+   Le sezioni con classe .tema-scuro ridefiniscono gli stessi nomi: i componenti si adattano da soli.
    Proprietà logiche (inline/block) ovunque: il layout si gira da solo per l'arabo (dir="rtl"). */
 :root {
-  /* sito chiaro color pietra (come l'hero) */
-  --bg: #e9e7e2;
-  --bg-2: #f6f4f0;
-  --bg-3: #e0dcd5;
-  --line: #cfcac1;
-  --grid: rgba(110, 93, 71, 0.07);
-  --fg: #23272a;
-  --fg-2: #4a5055;
-  --bronze: #66563f;       /* bronzo scuro: testi e accenti su fondo chiaro */
-  --bronze-fill: #b7a58c;  /* bronzo chiaro: fondi di bottoni e barre, con testo scuro sopra */
-  --bronze-hover: #cdbda6;
-  --bronze-logo: #8b7962;
-  --paper: #fbfaf8;
-  --ink: #292d30;
-  --ink-2: #4a5055;
-  --line-chiara: #d3cec5;
-  --bronze-testo: #66563f;
-  --brick: #a0704f;
+  --bg: #f2efe9;
+  --bg-2: #fbfaf7;
+  --bg-3: #e2ddd4;
+  --line: #d3ccc0;
+  --grid: rgba(31, 36, 39, 0.05);
+  --fg: #1f2427;
+  --fg-2: #4b5357;
+  --accent: #a5381d;        /* rosso coppo per testi e segni */
+  --accent-fill: #b23f22;   /* rosso coppo per fondi, con testo bianco sopra */
+  --accent-hover: #96331b;
+  --accent-chiaro: #ec8f72; /* rosso coppo per testi su fondo antracite */
+  --scuro: #1f2427;
+  --scuro-2: #2a3034;
+  --paper: #fbfaf7;
+  --ink: #1f2427;
+  --ink-2: #4b5357;
+  --line-chiara: #d3ccc0;
   --todo-bg: #5a3d12;
   --todo-fg: #ffe3b8;
 
-  --f-d: 'Barlow Condensed', 'Barlow Condensed Riserva', 'Arial Narrow', sans-serif;
-  --f-b: 'Barlow', 'Barlow Riserva', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-d: 'Archivo', 'Archivo Riserva', system-ui, sans-serif;
+  --f-b: 'Archivo', 'Archivo Riserva', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --f-m: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
 
   --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 40px; --s6: 48px; --s8: 64px; --s10: 80px; --s16: 128px;
@@ -58,31 +57,31 @@ body {
 }
 img, svg, video { max-width: 100%; height: auto; display: block; }
 a { color: inherit; text-underline-offset: 4px; }
-:focus-visible { outline: 3px solid var(--bronze); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 p { margin: 0; }
 ul, ol { margin: 0; }
 h1, h2, h3, h4 {
   font-family: var(--f-d);
-  text-transform: uppercase;
   margin: 0;
-  line-height: 0.95;
+  line-height: 1.02;
   text-wrap: balance;
-  font-weight: 600;
-  letter-spacing: 0.005em;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
-h1 { font-size: clamp(2.75rem, 7vw, 5.75rem); }
-h2 { font-size: clamp(2.25rem, 4.6vw, 3.75rem); }
-h3 { font-size: 1.75rem; font-weight: 800; }
-h4 { font-size: 1.375rem; font-weight: 800; }
-h1 b, h2 b, h3 b { color: var(--bronze); font-weight: 800; }
+h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); letter-spacing: -0.03em; }
+h2 { font-size: clamp(2rem, 4.2vw, 3.375rem); }
+h3 { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; }
+h4 { font-size: 1.1875rem; font-weight: 700; letter-spacing: 0; line-height: 1.2; }
+h1 b, h2 b, h3 b { color: var(--accent); font-weight: 800; }
 strong { font-weight: 700; color: var(--fg); }
 
-.skip { position: absolute; inset-inline-start: 16px; inset-block-start: -100px; background: var(--bronze-fill); color: var(--ink); padding: 12px 16px; z-index: 100; font-weight: 700; }
+.skip { position: absolute; inset-inline-start: 16px; inset-block-start: -100px; background: var(--accent-fill); color: #fff; padding: 12px 16px; z-index: 100; font-weight: 700; }
 .skip:focus { inset-block-start: 16px; }
 
 .wrap { max-width: 1240px; margin-inline: auto; padding-inline-start: var(--gutter-s); padding-inline-end: var(--gutter-e); }
 .read { max-width: 62ch; color: var(--fg-2); }
 .mono { font: 500 1rem/1.3 var(--f-m); letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-2); }
+.sec-head > .mono, .sec-head .stack > .mono, .kicker { color: var(--accent); }
 .gridbg {
   background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 32px 32px;
@@ -100,12 +99,12 @@ strong { font-weight: 700; color: var(--fg); }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: 52px; padding-inline: 24px;
-  font: 700 1rem/1 var(--f-b); text-transform: uppercase; letter-spacing: 0.04em;
+  font: 700 1.0625rem/1 var(--f-b); letter-spacing: 0;
   text-decoration: none; border: 2px solid transparent; cursor: pointer; border-radius: 999px;
-  transition: background 0.2s steps(2), color 0.2s steps(2), border-color 0.2s steps(2);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
-.btn-p { background: var(--bronze-fill); color: var(--ink); }
-.btn-p:hover { background: var(--bronze-hover); }
+.btn-p { background: var(--accent-fill); color: #fff; }
+.btn-p:hover { background: var(--accent-hover); }
 .btn-s { border-color: var(--fg); color: var(--fg); background: transparent; }
 .btn-s:hover { background: var(--fg); color: var(--bg); }
 .btn-sm { min-height: 44px; padding-inline: 16px; }
@@ -120,7 +119,8 @@ strong { font-weight: 700; color: var(--fg); }
 /* liste con segno */
 .tick { list-style: none; padding: 0; display: grid; gap: 10px; }
 .tick li { display: grid; grid-template-columns: 20px 1fr; gap: 12px; color: var(--fg-2); }
-.tick li::before { content: ''; width: 12px; height: 12px; margin-block-start: 8px; background: var(--bronze); }
+/* il segno è una piccola casa */
+.tick li::before { content: ''; width: 12px; height: 12px; margin-block-start: 7px; background: var(--accent); clip-path: polygon(50% 0, 100% 45%, 100% 100%, 0 100%, 0 45%); }
 
 /* comparsa a scatto */
 .js .rv { opacity: 0; transform: translateY(16px); transition: opacity 0.45s var(--mech), transform 0.45s var(--mech); }
@@ -142,8 +142,17 @@ strong { font-weight: 700; color: var(--fg); }
 .field textarea { min-height: 112px; resize: vertical; }
 .field input:focus-visible, .field textarea:focus-visible, .field select:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; }
 
+/* sezioni scure (antracite): stessi nomi, valori invertiti */
+.tema-scuro {
+  --bg: #1f2427; --bg-2: #2a3034; --bg-3: #252b2e; --line: #3d464a; --grid: rgba(255, 255, 255, 0.04);
+  --fg: #f2efe9; --fg-2: #c3c9cc; --accent: #ec8f72; --paper: #2a3034; --ink: #f2efe9; --ink-2: #c3c9cc; --line-chiara: #3d464a;
+  background: var(--bg); color: var(--fg);
+}
+.tema-scuro .btn-s { border-color: var(--fg); color: var(--fg); }
+.tema-scuro .btn-s:hover { background: var(--fg); color: var(--scuro); }
+
 /* arabo (da destra a sinistra): le frecce dei link si girano */
 :root[dir='rtl'] .freccia { display: inline-block; transform: scaleX(-1); }
-/* arabo: i caratteri latini condensati non hanno l'arabo; titoli senza maiuscolo forzato e un po' più ariosi */
-:root[dir='rtl'] h1, :root[dir='rtl'] h2, :root[dir='rtl'] h3, :root[dir='rtl'] h4 { line-height: 1.2; letter-spacing: 0; }
+/* arabo: i caratteri latini non hanno l'arabo; titoli un po' più ariosi */
+:root[dir='rtl'] h1, :root[dir='rtl'] h2, :root[dir='rtl'] h3, :root[dir='rtl'] h4 { line-height: 1.25; letter-spacing: 0; }
 :root[dir='rtl'] .mono { letter-spacing: 0; }

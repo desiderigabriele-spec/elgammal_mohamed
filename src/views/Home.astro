@@ -4,6 +4,10 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Rotta from '../components/Rotta.astro';
 import Cantiere from '../components/Cantiere.astro';
+import Tetto from '../components/Tetto.astro';
+import Muro from '../components/Muro.astro';
+import Apri from '../components/Apri.astro';
+import fotoApri from '../assets/servizi/chiavi-in-mano.webp';
 import ServiziGrid from '../components/ServiziGrid.astro';
 import Metodo from '../components/Metodo.astro';
 import Scorrevole from '../components/Scorrevole.astro';
@@ -34,9 +38,10 @@ const wa = waHref(`${T.generale.waBase} ${T.generale.dalSito}`);
   <Rotta />
   <Cantiere />
 
-  <section class="sec" id="servizi">
+  <Tetto />
+  <section class="servizi tema-scuro" id="servizi">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head sotto-tetto">
         <p class="mono">{H.servizi.sopra}</p>
         <h2>{H.servizi.titolo}<b>{H.servizi.titoloForte}</b></h2>
         <p class="read">{H.servizi.testo}</p>
@@ -44,8 +49,9 @@ const wa = waHref(`${T.generale.waBase} ${T.generale.dalSito}`);
       <ServiziGrid />
     </div>
   </section>
+  <Muro />
 
-  <section class="sec gridbg" id="per-chi">
+  <section class="sec gridbg dopo-muro" id="per-chi">
     <div class="wrap">
       <div class="sec-head">
         <p class="mono">{H.perChi.sopra}</p>
@@ -80,15 +86,17 @@ const wa = waHref(`${T.generale.waBase} ${T.generale.dalSito}`);
     </div>
   </section>
 
-  <section class="sec gridbg" id="cantieri">
-    <div class="wrap">
-      <div class="sec-head row-head">
-        <div class="stack" style="gap:16px">
-          <p class="mono">{H.cantieri.sopra}</p>
-          <h2>{H.cantieri.titolo}<b>{H.cantieri.titoloForte}</b>{H.cantieri.titoloFine}</h2>
-        </div>
-        <a class="btn btn-s" href={u('/lavori')}>{H.cantieri.tutti}</a>
+  <Apri foto={fotoApri} alt="" sopra={H.apri.sopra} titolo={H.apri.titolo}>
+    <div class="row-head">
+      <div class="stack" style="gap:16px">
+        <p class="mono">{H.cantieri.sopra}</p>
+        <h2>{H.cantieri.titolo}<b>{H.cantieri.titoloForte}</b>{H.cantieri.titoloFine}</h2>
       </div>
+      <a class="btn btn-chiaro" href={u('/lavori')}>{H.cantieri.tutti}</a>
+    </div>
+  </Apri>
+  <section class="sec cantieri" id="cantieri" aria-label={H.cantieri.sopra}>
+    <div class="wrap">
       <Scorrevole etichetta={H.cantieri.sopra} w="min(76%, 340px)">
         {cantieri.map((c, i) => (
           <article class="storia">
@@ -109,10 +117,11 @@ const wa = waHref(`${T.generale.waBase} ${T.generale.dalSito}`);
 
   <!-- "Cosa dicono i clienti": torna quando ci sono le recensioni vere su Google (componente Recensioni.astro) -->
 
-  <section class="sec" id="contatti">
+  <svg class="colmo" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 100L500 4L1000 100Z" /><path class="gr" d="M-10 102L500 4L1010 102" /></svg>
+  <section class="sec contatti" id="contatti">
     <div class="wrap contact">
       <div class="stack">
-        <p class="mono">{H.contatti.sopra}</p>
+        <p class="mono kicker">{H.contatti.sopra}</p>
         <h2>{H.contatti.titolo}<b>{H.contatti.titoloForte}</b>{H.contatti.titoloFine}</h2>
         <p class="read">{H.contatti.testo}</p>
         <div class="ctas">
@@ -136,7 +145,7 @@ const wa = waHref(`${T.generale.waBase} ${T.generale.dalSito}`);
 
   .row-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; }
   /* cantieri come "storie": foto alta, testo sopra */
-  .storia { position: relative; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; display: grid; align-content: space-between; background: #2a2724; color: #fff; }
+  .storia { position: relative; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; display: grid; align-content: space-between; background: #2a3034; color: #fff; }
   .storia :global(picture), .storia :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .storia::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17,20,22,.6) 0, rgba(17,20,22,0) 24%, rgba(17,20,22,0) 40%, rgba(17,20,22,.94)); }
   .st-top, .st-b { position: relative; z-index: 1; padding: 14px 16px; }
@@ -146,6 +155,20 @@ const wa = waHref(`${T.generale.waBase} ${T.generale.dalSito}`);
   .st-b p { color: #dfe2e4; margin: 0; }
   .st-b .ex { justify-self: start; margin-block-start: 6px; font: 500 1rem var(--f-m); background: rgba(236,234,230,.16); padding: 2px 8px; border-radius: 4px; }
 
+  /* servizi: sezione scura sotto il tetto, titolo nel sottotetto */
+  .servizi { padding-block: 0 72px; }
+  .sotto-tetto { text-align: center; justify-items: center; margin-block-start: clamp(-96px, -6vw, -40px); position: relative; }
+  .sotto-tetto .read { max-width: 56ch; }
+  @media (min-width: 900px) { .servizi { padding-block-end: 104px; } }
+  .dopo-muro { border-block-start: 0; }
+  .cantieri { border-block-start: 0; padding-block: 48px 24px; }
+  .btn-chiaro { background: #fff; color: var(--scuro); }
+  .btn-chiaro:hover { background: #f2efe9; }
+  /* chiusura: un tetto chiaro con la gronda rossa sopra i contatti */
+  .colmo { display: block; width: 100%; height: clamp(48px, 8vw, 120px); margin-block-end: -1px; }
+  .colmo path { fill: var(--bg-3); }
+  .colmo .gr { fill: none; stroke: var(--accent-fill); stroke-width: 3; vector-effect: non-scaling-stroke; }
+  .contatti { background: var(--bg-3); border-block-start: 0; padding-block-start: 32px; }
   .contact { display: grid; gap: 48px; }
   @media (min-width: 1000px) { .contact { grid-template-columns: 1fr 1fr; align-items: start; } }
 </style>

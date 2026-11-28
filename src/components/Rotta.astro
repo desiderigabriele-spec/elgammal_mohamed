@@ -38,12 +38,12 @@ const tappe = R.tappe.map((x, i) => ({ ...x, casa: i === 0 }));
   :global([dir='rtl']) .nastro { animation-name: giro-rtl; }
   .linea { list-style: none; margin: 0; padding: 0 0 6px; display: flex; align-items: flex-start; }
   .tappa { flex: none; display: grid; justify-items: start; gap: 4px; max-width: 11rem; }
-  .tappa i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--bronze); background: var(--bg-2); }
-  .tappa.casa i { background: var(--bronze); }
-  .tappa b { font: 800 1.25rem/1.05 var(--f-d); text-transform: uppercase; white-space: nowrap; }
-  .tappa.casa b { color: var(--bronze); }
+  .tappa i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--accent); background: var(--bg-2); }
+  .tappa.casa i { background: var(--accent); }
+  .tappa b { font: 700 1.1875rem/1.1 var(--f-d); letter-spacing: -0.02em; white-space: nowrap; }
+  .tappa.casa b { color: var(--accent); }
   .tappa span { font-size: 1rem; color: var(--fg-2); line-height: 1.2; white-space: nowrap; }
-  .tratto { flex: none; width: 56px; height: 2px; margin: 6px 12px 0; background: repeating-linear-gradient(90deg, var(--bronze-fill) 0 6px, transparent 6px 11px); background-size: 22px 2px; animation: punti 1.2s linear infinite; }
+  .tratto { flex: none; width: 56px; height: 2px; margin: 6px 12px 0; background: repeating-linear-gradient(90deg, var(--accent-fill) 0 6px, transparent 6px 11px); background-size: 22px 2px; animation: punti 1.2s linear infinite; }
   @keyframes punti { to { background-position: 22px 0; } }
   /* chi chiede meno movimento: niente nastro automatico, si scorre col dito */
   @media (prefers-reduced-motion: reduce) {
@@ -60,7 +60,7 @@ const tappe = R.tappe.map((x, i) => ({ ...x, casa: i === 0 }));
     .copia, .giro { display: none; }
     .linea { width: 100%; }
     .tratto { flex: 1 0 40px; width: auto; }
-    .tappa b { font-size: 1.5rem; white-space: normal; }
+    .tappa b { font-size: 1.375rem; white-space: normal; }
     .tappa span { white-space: normal; }
     .tappa { min-width: 0; flex: 0 1 auto; }
   }

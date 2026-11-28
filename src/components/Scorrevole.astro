@@ -26,15 +26,15 @@ const G = testi(linguaDi(Astro)).generale;
     scroll-padding-inline: var(--gutter-s) var(--gutter-e); padding-block: 4px; scrollbar-width: none;
   }
   .trk::-webkit-scrollbar { display: none; }
-  .trk:focus-visible { outline: 2px solid var(--bronze); outline-offset: 4px; }
+  .trk:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   .trk > :global(*) { flex: 0 0 var(--w); scroll-snap-align: start; min-width: 0; }
   .ui { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; }
   .dots { display: flex; gap: 6px; }
   .dots :global(i) { width: 8px; height: 8px; border-radius: 4px; background: var(--line); transition: width .25s var(--mech), background .25s; }
-  .dots :global(i.on) { width: 24px; background: var(--bronze); }
+  .dots :global(i.on) { width: 24px; background: var(--accent); }
   .btns { display: none; gap: 8px; }
   .b { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--fg); font: 700 1.25rem/1 var(--f-b); cursor: pointer; }
-  .b:hover:not(:disabled) { background: var(--bronze-fill); color: var(--ink); border-color: var(--bronze); }
+  .b:hover:not(:disabled) { background: var(--accent-fill); color: #fff; border-color: var(--accent); }
   .b:disabled { opacity: .35; cursor: default; }
   .scv.fit .ui { display: none; }
   @media (min-width: 900px) { .btns { display: flex; } }

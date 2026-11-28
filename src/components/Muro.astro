@@ -1,0 +1,56 @@
+---
+// Passaggio "Il muro in sezione": tra una sezione scura e una chiara il muro si costruisce mentre si scorre.
+// Prima i mattoni, poi l'intonaco, poi la rasatura; sotto arriva la parete pulita (il fondo della sezione dopo).
+// Texture: una fila di forati in sezione (foto vera), ripetuta in orizzontale.
+import { getImage } from 'astro:assets';
+import muro from '../assets/casa/muro-sezione.webp';
+import { linguaDi } from '../i18n/lingue';
+import { t as testi } from '../i18n/testi';
+const nomi = testi(linguaDi(Astro)).muro;
+const tex = await getImage({ src: muro, format: 'webp', width: 134 });
+---
+<div class="muro" data-muro aria-hidden="true" style={`--tex:url(${tex.src})`}>
+  <div class="strati"></div>
+  <span class="et e1">{nomi[0]}</span>
+  <span class="et e2">{nomi[1]}</span>
+  <span class="et e3">{nomi[2]}</span>
+</div>
+
+<style>
+  /* misure della texture (134 x 466 px, disegnata a metà): mattone 0-301, intonaco 301-414, rasatura 414-454 */
+  .muro { --k: 0.32; --tw: calc(134px * var(--k)); --th: calc(466px * var(--k));
+    --y1: calc(301px * var(--k)); --y2: calc(414px * var(--k)); --y3: calc(454px * var(--k));
+    --p1: 0; --p2: 0; --p3: 0;
+    position: relative; height: var(--y3); background: var(--scuro); overflow: hidden; }
+  @media (min-width: 700px) { .muro { --k: 0.42; } }
+  @media (min-width: 1200px) { .muro { --k: 0.5; } }
+  .strati { position: absolute; inset: 0; background: var(--tex) 0 0 / var(--tw) var(--th) repeat-x;
+    /* tre gradini: ogni strato si allunga da sinistra con il suo avanzamento */
+    clip-path: polygon(0 0, calc(var(--p1) * 100%) 0, calc(var(--p1) * 100%) var(--y1), calc(var(--p2) * 100%) var(--y1), calc(var(--p2) * 100%) var(--y2), calc(var(--p3) * 100%) var(--y2), calc(var(--p3) * 100%) 100%, 0 100%); }
+  :global([dir='rtl']) .strati { transform: scaleX(-1); }
+  .et { position: absolute; inset-inline-end: max(var(--gutter-e), calc((100% - 1240px) / 2 + var(--gutter-e))); transform: translateY(-50%); font: 500 1rem/1 var(--f-m); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); background: rgba(251, 250, 247, 0.94); padding: 4px 8px; border-radius: 4px; opacity: 0; transition: opacity 0.3s; white-space: nowrap; }
+  .e1 { top: calc(var(--y1) / 2); } .e2 { top: calc((var(--y1) + var(--y2)) / 2); } .e3 { top: calc((var(--y2) + var(--y3)) / 2 + 6px); }
+  .muro.s1 .e1, .muro.s2 .e2, .muro.s3 .e3 { opacity: 1; }
+  @media (max-width: 699px) { .e3 { top: calc(var(--y3) - 12px); } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-muro]').forEach((m) => {
+    const ridotto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const c = (v: number) => Math.max(0, Math.min(1, v));
+    const scorri = () => {
+      const r = m.getBoundingClientRect();
+      // parte quando il muro entra dal basso, finisce quando è a metà schermo
+      const k = ridotto ? 1 : c((innerHeight - r.top) / (innerHeight * 0.55));
+      [1, 2, 3].forEach((i) => {
+        const p = c(k * 3 - (i - 1));
+        m.style.setProperty(`--p${i}`, String(p));
+        m.classList.toggle(`s${i}`, p > 0.85);
+      });
+    };
+    let att = false;
+    addEventListener('scroll', () => { if (att) return; att = true; requestAnimationFrame(() => { att = false; scorri(); }); }, { passive: true });
+    addEventListener('resize', scorri);
+    scorri();
+  });
+</script>

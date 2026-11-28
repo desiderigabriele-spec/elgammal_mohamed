@@ -50,7 +50,7 @@ const totale = servizi.length - 1;
   .stage svg { width: 100%; max-height: 40vh; }
   @media (min-width: 960px) { .stage svg { max-height: 62vh; } }
   .caption { display: flex; justify-content: space-between; gap: 12px; border-block-start: 1px solid var(--line); padding-block-start: 12px; font: 500 1rem/1.3 var(--f-m); color: var(--fg-2); }
-  .caption b { color: var(--bronze); font-weight: 500; text-align: end; }
+  .caption b { color: var(--accent); font-weight: 500; text-align: end; }
   .ly { opacity: 0.1; transition: opacity 0.45s var(--mech), transform 0.45s var(--mech); }
   .ly.on { opacity: 1; }
   .ly.sl { transform: translateX(-24px); } .ly.sr { transform: translateX(24px); }
@@ -61,13 +61,13 @@ const totale = servizi.length - 1;
   .step { min-height: 60vh; display: grid; align-content: center; gap: 12px; padding-block: 32px; border-block-end: 1px solid var(--line); }
   .step:last-child { border-block-end: 0; }
   .step .n { font: 800 3.5rem/1 var(--f-d); color: #737b80; transition: color 0.3s steps(2); }
-  .step.act .n { color: var(--bronze); }
+  .step.act .n { color: var(--accent); }
   .step p { color: var(--fg-2); max-width: 46ch; }
-  .go { font: 700 1rem var(--f-b); text-transform: uppercase; letter-spacing: 0.04em; color: var(--bronze); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; justify-self: start; }
+  .go { font: 700 1rem var(--f-b); text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; justify-self: start; }
   .go:hover { text-decoration: underline; }
-  .step.mark { border: 2px solid var(--bronze); padding: 32px 24px; margin-block: 16px; background: var(--bg-2); }
+  .step.mark { border: 2px solid var(--accent); padding: 32px 24px; margin-block: 16px; background: var(--bg-2); }
   .step.mark h3 { font-size: 2.5rem; }
-  .tag { justify-self: start; background: var(--bronze-fill); color: var(--ink); font: 500 1rem/1 var(--f-m); letter-spacing: 0.04em; text-transform: uppercase; padding: 8px 10px; }
+  .tag { justify-self: start; background: var(--accent-fill); color: #fff; font: 500 1rem/1 var(--f-m); letter-spacing: 0.04em; text-transform: uppercase; padding: 8px 10px; }
 </style>
 
 <script>
