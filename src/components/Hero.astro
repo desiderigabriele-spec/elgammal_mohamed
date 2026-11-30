@@ -1,7 +1,7 @@
 ---
 // Hero della home: chi siamo, cosa facciamo, dove, e come contattarci.
 // A destra la casa in sezione con la gru: parte come disegno a matita e una linea rossa la trasforma nel cantiere vero (si può trascinare).
-// Immagini composte da src/assets/casa/originali + gru renderizzata in Blender (strumenti/gru.py, unite con strumenti/componi.py).
+// Immagini con la gru generate dal cliente (versione realistica e a matita), allineate al pixel e rese più nitide.
 import { Picture } from 'astro:assets';
 import { waHref } from '../data/impresa';
 import { linguaDi, percorso } from '../i18n/lingue';
@@ -59,7 +59,7 @@ const punti = H.punti;
   .hv { grid-area: foto; margin: 0; display: grid; gap: 4px; }
 
   /* il disegno diventa foto */
-  .dis { --x: 40%; position: relative; aspect-ratio: 2076 / 1254; border-radius: 8px; overflow: hidden; background: #f2efe9; box-shadow: 0 30px 60px -34px rgba(31, 36, 39, 0.55); touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
+  .dis { --x: 40%; position: relative; aspect-ratio: 2400 / 1450; border-radius: 8px; overflow: hidden; background: #f2efe9; box-shadow: 0 30px 60px -34px rgba(31, 36, 39, 0.55); touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
   :global(.js) .dis { --x: 100%; }
   .dis :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
   .dis :global(.foto) { clip-path: inset(0 0 0 var(--x)); }
