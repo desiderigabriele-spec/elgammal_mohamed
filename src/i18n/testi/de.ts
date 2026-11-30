@@ -99,6 +99,9 @@ const de: Testi = {
     sotto: 'Scegli la lingua',
   },
   hero: {
+    annoSr: 'Seit 2005',
+    anno1: 'Seit über 20 Jahren',
+    anno2: 'in Sesto San Giovanni',
     etichettaLunga: 'Bauunternehmen · ',
     etichetta: 'Sesto San Giovanni · seit 2005',
     titolo: 'Wir renovieren Ihr Zuhause, ',
@@ -117,7 +120,8 @@ const de: Testi = {
   },
   rotta: {
     etichetta: 'Wo wir arbeiten',
-    titolo: 'Seit 2005 · Sitz in Sesto, Baustellen in ganz Italien und im Ausland',
+    titolo: 'Sitz in Sesto, ',
+    titoloForte: 'Baustellen überall.',
     tappe: [
       { t: 'Sesto San Giovanni', s: 'unser Sitz' },
       { t: 'Mailand', s: 'und Umgebung' },

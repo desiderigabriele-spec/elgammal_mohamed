@@ -1,67 +1,57 @@
 ---
-// Striscia di fiducia tra l'hero e la stanza 3D: da Sesto San Giovanni fino all'estero, su una linea tratteggiata.
-// Su telefono scorre da sola all'infinito (la seconda copia serve solo a far girare il nastro senza salti).
+// Dove lavoriamo, come una linea della metropolitana: Sesto San Giovanni è il capolinea (lo è davvero, della linea rossa di Milano).
+// Le fermate vanno dalla sede all'estero; il tratto all'estero è tratteggiato. Tutto visibile subito, senza nastro che scorre.
+// Su telefono la linea è verticale, sul computer orizzontale.
 import { linguaDi } from '../i18n/lingue';
 import { t as testi } from '../i18n/testi';
 const R = testi(linguaDi(Astro)).rotta;
-const tappe = R.tappe.map((x, i) => ({ ...x, casa: i === 0 }));
+const tappe = R.tappe.map((x, i) => ({ ...x, casa: i === 0, estero: i >= 3 }));
 ---
-<section class="rotta" aria-label={R.etichetta}>
+<section class="rotta" aria-labelledby="rotta-t">
   <div class="wrap in">
-    <p class="k">{R.titolo}</p>
-    <div class="vista">
-      <div class="nastro">
-        {[0, 1].map((copia) => (
-          <ol class:list={['linea', { copia: copia === 1 }]} aria-hidden={copia === 1 ? 'true' : undefined}>
-            {tappe.map((t, i) => (
-              <>
-                {i > 0 && <li class="tratto" aria-hidden="true"></li>}
-                <li class:list={['tappa', { casa: t.casa }]}><i aria-hidden="true"></i><b>{t.t}</b><span>{t.s}</span></li>
-              </>
-            ))}
-            <li class="tratto giro" aria-hidden="true"></li>
-          </ol>
-        ))}
-      </div>
-    </div>
+    <h2 class="ttl" id="rotta-t">{R.titolo}<em>{R.titoloForte}</em></h2>
+    <ol class="linea">
+      {tappe.map((t) => (
+        <li class:list={['st', { casa: t.casa, estero: t.estero }]}><i aria-hidden="true"></i><span class="tx"><b>{t.t}</b><span>{t.s}</span></span></li>
+      ))}
+    </ol>
   </div>
 </section>
+
 <style>
   .rotta { background: var(--bg-2); border-block: 1px solid var(--line); }
-  .in { padding-block: 20px 16px; display: grid; gap: 14px; }
-  .k { font: 500 1rem/1.35 var(--f-m); letter-spacing: .04em; text-transform: uppercase; color: var(--fg-2); }
-  .vista { overflow: hidden; margin-inline: calc(-1 * var(--gutter-s)) calc(-1 * var(--gutter-e)); }
-  .nastro { display: flex; width: max-content; animation: giro 24s linear infinite; }
-  .vista:hover .nastro, .vista:active .nastro { animation-play-state: paused; }
-  @keyframes giro { to { transform: translateX(-50%); } }
-  @keyframes giro-rtl { to { transform: translateX(50%); } }
-  :global([dir='rtl']) .nastro { animation-name: giro-rtl; }
-  .linea { list-style: none; margin: 0; padding: 0 0 6px; display: flex; align-items: flex-start; }
-  .tappa { flex: none; display: grid; justify-items: start; gap: 4px; max-width: 11rem; }
-  .tappa i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--accent); background: var(--bg-2); }
-  .tappa.casa i { background: var(--accent); }
-  .tappa b { font: 700 1.1875rem/1.1 var(--f-d); letter-spacing: -0.02em; white-space: nowrap; }
-  .tappa.casa b { color: var(--accent); }
-  .tappa span { font-size: 1rem; color: var(--fg-2); line-height: 1.2; white-space: nowrap; }
-  .tratto { flex: none; width: 56px; height: 2px; margin: 6px 12px 0; background: repeating-linear-gradient(90deg, var(--accent-fill) 0 6px, transparent 6px 11px); background-size: 22px 2px; animation: punti 1.2s linear infinite; }
-  @keyframes punti { to { background-position: 22px 0; } }
-  /* chi chiede meno movimento: niente nastro automatico, si scorre col dito */
-  @media (prefers-reduced-motion: reduce) {
-    .vista { overflow-x: auto; scrollbar-width: none; }
-    .nastro, .tratto { animation: none; }
-    .copia, .giro { display: none; }
-    .linea { padding-inline: var(--gutter-s) var(--gutter-e); }
-  }
-  /* computer: tutto sta in una riga, quindi resta fermo */
+  .in { padding-block: 24px 20px; display: grid; gap: 14px; }
+  .ttl { font-size: clamp(1.375rem, 3vw, 1.75rem); line-height: 1.1; }
+  .ttl em { font-style: normal; color: var(--accent); }
+  .linea { list-style: none; margin: 0; padding: 0; display: grid; }
+
+  /* telefono: linea verticale, una fermata per riga */
+  .st { position: relative; display: grid; grid-template-columns: 28px 1fr; align-items: center; gap: 12px; min-height: 44px; padding-block: 4px; }
+  /* nome a sinistra e nota a destra; se non ci stanno (nomi lunghi in tedesco) la nota va sotto */
+  .tx { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; min-width: 0; }
+  .st::before { content: ''; position: absolute; inset-inline-start: 11px; inset-block: 0; width: 5px; background: var(--accent-fill); }
+  .st:first-child::before { inset-block-start: 50%; }
+  .st:last-child::before { inset-block-end: 50%; }
+  .st.estero::before { background: repeating-linear-gradient(180deg, var(--accent-fill) 0 7px, transparent 7px 12px); }
+  .st i { position: relative; z-index: 1; width: 22px; height: 22px; margin-inline-start: 3px; border-radius: 50%; background: var(--bg-2); border: 5px solid var(--accent-fill); }
+  .st.casa i { background: var(--accent-fill); box-shadow: inset 0 0 0 3px var(--bg-2); }
+  .st b { font: 700 1.0625rem/1.15 var(--f-b); }
+  .st.casa b { color: var(--accent); }
+  .tx span { font: 500 1rem/1.2 var(--f-m); color: var(--fg-2); }
+
+  /* computer: la stessa linea in orizzontale, fermate equidistanti con il nome sotto */
   @media (min-width: 900px) {
-    .in { padding-block: 24px 20px; }
-    .vista { margin-inline: 0; }
-    .nastro { width: auto; animation: none; }
-    .copia, .giro { display: none; }
-    .linea { width: 100%; }
-    .tratto { flex: 1 0 40px; width: auto; }
-    .tappa b { font-size: 1.375rem; white-space: normal; }
-    .tappa span { white-space: normal; }
-    .tappa { min-width: 0; flex: 0 1 auto; }
+    .in { padding-block: 32px 28px; gap: 20px; }
+    .linea { grid-template-columns: repeat(5, 1fr); }
+    .st { grid-template-columns: 1fr; grid-template-rows: 22px auto; justify-items: start; align-items: start; gap: 6px; min-height: 0; padding-block: 0; padding-inline-end: 12px; }
+    .st::before { inset-block: 8px auto; inset-inline: 0; width: auto; height: 6px; }
+    .st:first-child::before { inset-block: 8px auto; inset-inline-start: 11px; }
+    .st:last-child::before { inset-block: 8px auto; inset-inline-end: auto; width: 12px; }
+    .st.estero::before { background: repeating-linear-gradient(90deg, var(--accent-fill) 0 8px, transparent 8px 14px); }
+    .st i { margin-inline-start: 0; }
+    .st b { font-size: 1.25rem; }
+    .tx { display: grid; gap: 4px; }
   }
+  :global([dir='rtl']) .st.estero::before { background: repeating-linear-gradient(270deg, var(--accent-fill) 0 8px, transparent 8px 14px); }
+  @media (max-width: 899px) { :global([dir='rtl']) .st.estero::before { background: repeating-linear-gradient(180deg, var(--accent-fill) 0 7px, transparent 7px 12px); } }
 </style>

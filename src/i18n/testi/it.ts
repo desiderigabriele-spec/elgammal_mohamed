@@ -99,6 +99,9 @@ const it = {
     sotto: 'Choose your language',
   },
   hero: {
+    annoSr: 'Dal 2005',
+    anno1: 'Da oltre 20 anni',
+    anno2: 'a Sesto San Giovanni',
     etichettaLunga: 'Impresa edile · ',
     etichetta: 'Sesto San Giovanni · dal 2005',
     titolo: 'Ristrutturiamo casa tua, ',
@@ -117,7 +120,8 @@ const it = {
   },
   rotta: {
     etichetta: 'Dove lavoriamo',
-    titolo: "Dal 2005 · base a Sesto, cantieri in tutta Italia e all'estero",
+    titolo: 'Base a Sesto, ',
+    titoloForte: 'cantieri ovunque.',
     tappe: [
       { t: 'Sesto San Giovanni', s: 'la sede' },
       { t: 'Milano', s: 'e hinterland' },

@@ -99,6 +99,9 @@ const en: Testi = {
     sotto: 'Scegli la lingua',
   },
   hero: {
+    annoSr: 'Since 2005',
+    anno1: 'For over 20 years',
+    anno2: 'in Sesto San Giovanni',
     etichettaLunga: 'Building company · ',
     etichetta: 'Sesto San Giovanni · since 2005',
     titolo: 'We renovate your home, ',
@@ -117,7 +120,8 @@ const en: Testi = {
   },
   rotta: {
     etichetta: 'Where we work',
-    titolo: 'Since 2005 · based in Sesto, working all over Italy and abroad',
+    titolo: 'Based in Sesto, ',
+    titoloForte: 'working everywhere.',
     tappe: [
       { t: 'Sesto San Giovanni', s: 'our base' },
       { t: 'Milan', s: 'and surrounding area' },
