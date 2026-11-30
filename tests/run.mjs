@@ -204,14 +204,39 @@ for (const [nomeDev, opt] of [['telefono', MOBILE], ['computer', DESKTOP]]) {
   await p.locator('#cantiere').scrollIntoViewIfNeeded(); await p.waitForTimeout(400);
   const alta = await p.evaluate(() => document.querySelector('#cantiere').getBoundingClientRect().height);
   check(alta < (nomeDev === 'computer' ? 900 : 844 * 1.6), `${nomeDev}: la stanza 3D occupa circa una schermata`, String(Math.round(alta)));
-  await p.locator('[data-rng]').evaluate((r) => { r.value = '52'; r.dispatchEvent(new Event('input', { bubbles: true })); });
+  const slider = p.locator('#cantiere [data-rng]');
+  await slider.scrollIntoViewIfNeeded();
+  const barra = await slider.boundingBox();
+  const y = barra.y + barra.height / 2;
+  const start = barra.x + 22;
+  const target = start + (barra.width - 44) * 52 / 99;
+  check(await p.locator('#cantiere [data-play], #cantiere .fasi button').count() === 0, `${nomeDev}: la casetta è l'unico comando della sequenza`);
+  if (opt.hasTouch) {
+    await p.touchscreen.tap(target, y);
+    check(await slider.inputValue() === '0', 'telefono: toccare la traccia non cambia la fase');
+    const touch = await ctx.newCDPSession(p);
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: start, y }] });
+    for (let i = 1; i <= 5; i++) {
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: start + (target - start) * i / 5, y }] });
+    }
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await touch.detach();
+  } else {
+    await p.mouse.click(target, y);
+    check(await slider.inputValue() === '0', 'computer: cliccare la traccia non cambia la fase');
+    await p.mouse.move(start, y);
+    await p.mouse.down();
+    await p.mouse.move(target, y, { steps: 5 });
+    await p.mouse.up();
+  }
   await p.waitForTimeout(2500);
   const st = await p.evaluate(() => ({ t: document.querySelector('[data-t]').textContent, e: document.querySelector('[data-e]').textContent, src: document.querySelector('[data-img]').src }));
-  check(st.t === 'Gli intonaci' && st.e === 'Fase 5 di 8', `${nomeDev}: trascinando la barra cambia la fase`, JSON.stringify(st));
+  check(st.t === 'Gli intonaci' && st.e === 'Fase 5 di 8', `${nomeDev}: trascinando la casetta cambia la fase`, JSON.stringify(st));
   check(/f05[0-9]\.webp$/.test(st.src), `${nomeDev}: si vede il fotogramma giusto`, st.src);
-  await p.locator('[data-play]').click(); await p.waitForTimeout(600);
-  check(await p.evaluate(() => document.querySelector('[data-cant]').classList.contains('va')), `${nomeDev}: "Guarda" fa partire la trasformazione`);
-  await p.locator('[data-play]').click();
+  check(await slider.inputValue() === '52', `${nomeDev}: la sequenza resta sul punto scelto`);
+  await slider.focus();
+  await slider.press('End');
+  check(await slider.inputValue() === '99', `${nomeDev}: la stessa casetta si controlla da tastiera`);
   // tetto, muro, casa che si apre
   await p.locator('#servizi').scrollIntoViewIfNeeded(); await p.waitForTimeout(400);
   const tetto = await p.evaluate(() => ({ d: document.querySelector('[data-coppi-s]').getAttribute('d'), w: +document.querySelector('[data-cs]').getAttribute('width') }));
