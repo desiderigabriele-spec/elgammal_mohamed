@@ -100,7 +100,7 @@ const fr: Testi = {
   },
   hero: {
     etichettaLunga: 'Entreprise de bâtiment · ',
-    etichetta: 'Sesto San Giovanni · depuis 2005',
+    etichetta: 'depuis 2005',
     titolo: 'Nous rénovons votre logement, ',
     titoloForte: 'du début à la fin',
     fiducia: ['Prix honnêtes', 'Délais rapides'],
@@ -135,8 +135,6 @@ const fr: Testi = {
     testo: "Voici la reconstitution 3D d'une pièce telle qu'elle était. Faites défiler et regardez-la changer : chaque étape est l'un de nos services.",
     testoChiusa: "Reconstitution 3D : de la pièce d'origine au logement terminé, en huit étapes. Chaque étape est l'un de nos services.",
     guarda: 'Revoir',
-    guarda1: 'Voir la transformation',
-    ferma: 'Arrêter',
     salta: 'Passer',
     saltaEtichetta: 'Passer la reconstitution et aller aux services',
     titoloScorri: 'Regardez-la prendre forme',

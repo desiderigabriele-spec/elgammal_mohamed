@@ -100,7 +100,7 @@ const de: Testi = {
   },
   hero: {
     etichettaLunga: 'Bauunternehmen · ',
-    etichetta: 'Sesto San Giovanni · seit 2005',
+    etichetta: 'seit 2005',
     titolo: 'Wir renovieren Ihr Zuhause, ',
     titoloForte: 'von Anfang bis Ende',
     fiducia: ['Ehrliche Preise', 'Schnelle Ausführung'],
@@ -135,8 +135,6 @@ const de: Testi = {
     testo: 'Dies ist die 3D-Darstellung eines Zimmers, wie es vorher war. Scrollen Sie und sehen Sie, wie es sich verändert: Jeder Schritt ist eine unserer Leistungen.',
     testoChiusa: '3D-Darstellung: vom alten Zimmer zur fertigen Wohnung, in acht Schritten. Jeder Schritt ist eine unserer Leistungen.',
     guarda: 'Noch einmal ansehen',
-    guarda1: 'Verwandlung ansehen',
-    ferma: 'Stopp',
     salta: 'Überspringen',
     saltaEtichetta: 'Die Darstellung überspringen und zu den Leistungen gehen',
     titoloScorri: 'Sehen Sie, wie es entsteht',

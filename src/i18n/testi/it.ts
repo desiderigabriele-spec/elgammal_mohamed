@@ -100,7 +100,7 @@ const it = {
   },
   hero: {
     etichettaLunga: 'Impresa edile · ',
-    etichetta: 'Sesto San Giovanni · dal 2005',
+    etichetta: 'dal 2005',
     titolo: 'Ristrutturiamo casa tua, ',
     titoloForte: "dall'inizio alla fine",
     fiducia: ['Prezzi onesti', 'Tempi rapidi'],
@@ -135,8 +135,6 @@ const it = {
     testo: "Questa è la ricostruzione 3D di una stanza com'era prima. Scorri e guardala cambiare: ogni fase è uno dei nostri servizi.",
     testoChiusa: 'Ricostruzione 3D: dalla stanza com\'era alla casa finita, in otto fasi. Ogni fase è uno dei nostri servizi.',
     guarda: 'Guarda di nuovo',
-    guarda1: 'Guarda la trasformazione',
-    ferma: 'Ferma',
     salta: 'Salta',
     saltaEtichetta: 'Salta la ricostruzione e vai ai servizi',
     titoloScorri: 'Guarda come prende forma',
