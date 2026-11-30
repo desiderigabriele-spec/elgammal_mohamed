@@ -104,7 +104,7 @@ const en: Testi = {
     titolo: 'We renovate your home, ',
     titoloForte: 'from start to finish',
     fiducia: ['Honest prices', 'Fast turnaround'],
-    alt: 'Scale model of a house cut in section: rooms with bare brick, pipes and wiring in the wall, plaster and one finished room with parquet',
+    alt: 'Scale model of a house cut in section: rooms with bare brick, pipes and wiring in the wall, plaster and one finished room with parquet, and next to it a crane lifting a pallet of bricks',
     disegno: 'The design',
     lavoro: 'The building site',
     confronta: 'Move to compare the design and the building site',

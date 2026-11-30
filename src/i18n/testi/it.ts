@@ -104,7 +104,7 @@ const it = {
     titolo: 'Ristrutturiamo casa tua, ',
     titoloForte: "dall'inizio alla fine",
     fiducia: ['Prezzi onesti', 'Tempi rapidi'],
-    alt: "Modellino di una casa in sezione: stanze con i mattoni a vista, gli impianti nel muro, l'intonaco e una stanza finita col parquet",
+    alt: "Modellino di una casa in sezione: stanze con i mattoni a vista, gli impianti nel muro, l'intonaco e una stanza finita col parquet, e accanto una gru che solleva un bancale di mattoni",
     disegno: 'Il progetto',
     lavoro: 'Il cantiere',
     confronta: 'Sposta per confrontare il progetto e il cantiere',

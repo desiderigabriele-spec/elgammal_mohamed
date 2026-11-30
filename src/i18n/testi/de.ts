@@ -104,7 +104,7 @@ const de: Testi = {
     titolo: 'Wir renovieren Ihr Zuhause, ',
     titoloForte: 'von Anfang bis Ende',
     fiducia: ['Ehrliche Preise', 'Schnelle Ausführung'],
-    alt: 'Modell eines Hauses im Schnitt: Räume mit nacktem Mauerwerk, Leitungen in der Wand, Putz und ein fertiger Raum mit Parkett',
+    alt: 'Modell eines Hauses im Schnitt: Räume mit nacktem Mauerwerk, Leitungen in der Wand, Putz und ein fertiger Raum mit Parkett, daneben ein Kran, der eine Palette Ziegel hebt',
     disegno: 'Die Planung',
     lavoro: 'Die Baustelle',
     confronta: 'Verschieben, um Planung und Baustelle zu vergleichen',

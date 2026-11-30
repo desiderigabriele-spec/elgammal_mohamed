@@ -104,7 +104,7 @@ const fr: Testi = {
     titolo: 'Nous rénovons votre logement, ',
     titoloForte: 'du début à la fin',
     fiducia: ['Prix honnêtes', 'Délais rapides'],
-    alt: "Maquette d'une maison en coupe : pièces en briques apparentes, gaines dans le mur, enduit et une pièce finie avec parquet",
+    alt: "Maquette d'une maison en coupe : pièces en briques apparentes, gaines dans le mur, enduit et une pièce finie avec parquet, et à côté une grue qui soulève une palette de briques",
     disegno: 'Le projet',
     lavoro: 'Le chantier',
     confronta: 'Déplacer pour comparer le projet et le chantier',

@@ -1,6 +1,7 @@
 ---
 // Hero della home: chi siamo, cosa facciamo, dove, e come contattarci.
-// A destra la casa in sezione: parte come disegno a matita e una linea rossa la trasforma nel cantiere vero (si può trascinare).
+// A destra la casa in sezione con la gru: parte come disegno a matita e una linea rossa la trasforma nel cantiere vero (si può trascinare).
+// Immagini composte da src/assets/casa/originali + gru renderizzata in Blender (strumenti/gru.py, unite con strumenti/componi.py).
 import { Picture } from 'astro:assets';
 import { waHref } from '../data/impresa';
 import { linguaDi, percorso } from '../i18n/lingue';
@@ -27,7 +28,7 @@ const punti = H.punti;
           <span class="riga" aria-hidden="true"><span class="pomo"></span></span>
           <span class="tg t1" aria-hidden="true">{H.disegno}</span><span class="tg t2" aria-hidden="true">{H.lavoro}</span>
           <label class="vh" for="hero-cmp">{H.confronta}</label>
-          <input id="hero-cmp" class="cmp" type="range" min="0" max="100" value="42" />
+          <input id="hero-cmp" class="cmp" type="range" min="0" max="100" value="40" />
           <span class="badge"><i aria-hidden="true"></i>{H.badge}</span>
         </div>
         <figcaption>
@@ -58,7 +59,7 @@ const punti = H.punti;
   .hv { grid-area: foto; margin: 0; display: grid; gap: 4px; }
 
   /* il disegno diventa foto */
-  .dis { --x: 42%; position: relative; aspect-ratio: 3 / 2; border-radius: 8px; overflow: hidden; background: #f2efe9; box-shadow: 0 30px 60px -34px rgba(31, 36, 39, 0.55); touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
+  .dis { --x: 40%; position: relative; aspect-ratio: 2076 / 1254; border-radius: 8px; overflow: hidden; background: #f2efe9; box-shadow: 0 30px 60px -34px rgba(31, 36, 39, 0.55); touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
   :global(.js) .dis { --x: 100%; }
   .dis :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
   .dis :global(.foto) { clip-path: inset(0 0 0 var(--x)); }
@@ -68,8 +69,9 @@ const punti = H.punti;
   .cmp { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
   .dis:has(.cmp:focus-visible) .pomo { outline: 3px solid var(--ink); outline-offset: 3px; }
   .tg { position: absolute; inset-block-start: 12px; padding: 6px 10px; border-radius: 6px; font: 500 1rem/1.2 var(--f-m); letter-spacing: 0.04em; text-transform: uppercase; pointer-events: none; }
-  .t1 { left: 12px; background: rgba(255, 255, 255, 0.92); color: var(--ink); }
-  .t2 { right: 12px; background: var(--scuro); color: #fff; }
+  /* le etichette seguono la linea rossa: "progetto" a sinistra, "cantiere" a destra */
+  .t1 { right: max(calc(100% - var(--x) + 10px), calc(100% - var(--x) + 10px)); left: auto; background: rgba(255, 255, 255, 0.92); color: var(--ink); opacity: clamp(0, calc((var(--xn, 40) - 18) / 6), 1); }
+  .t2 { left: min(calc(var(--x) + 10px), calc(100% - 10px)); background: var(--scuro); color: #fff; opacity: clamp(0, calc((82 - var(--xn, 40)) / 6), 1); }
   .badge { position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--ink); border-radius: 999px; padding: 8px 14px; font: 700 1rem/1.2 var(--f-b); box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.35); pointer-events: none; }
   :global([dir='rtl']) .badge { direction: rtl; }
   .badge i { width: 10px; height: 10px; border-radius: 50%; background: #2f7a4a; flex: none; }
@@ -84,7 +86,7 @@ const punti = H.punti;
   .btn-linea:hover { background: var(--ink); color: #fff; }
   .tick { grid-area: tick; margin: 0; }
   .tick li { color: var(--ink-2); }
-  @media (max-width: 420px) { .tg { font-size: 1rem; padding: 4px 8px; inset-block-start: 8px; } .t1 { left: 8px; } .t2 { right: 8px; } .badge { left: 8px; bottom: 8px; } }
+  @media (max-width: 420px) { .tg { font-size: 1rem; padding: 4px 8px; inset-block-start: 8px; } .badge { left: 8px; bottom: 8px; } }
   @media (min-width: 560px) { .lungo { display: inline; } .ctas { grid-template-columns: auto auto; justify-content: start; } }
   @media (min-width: 960px) {
     .hero { padding-block: 56px 80px; }
@@ -98,8 +100,8 @@ const punti = H.punti;
   // all'apertura la linea attraversa il disegno e scopre il cantiere; poi si può trascinare (anche da tastiera)
   document.querySelectorAll<HTMLElement>('[data-dis]').forEach((d) => {
     const r = d.querySelector<HTMLInputElement>('.cmp')!;
-    const set = (v: number) => { v = Math.max(0, Math.min(100, v)); d.style.setProperty('--x', v + '%'); r.value = String(Math.round(v)); };
-    const FINE = 42;
+    const set = (v: number) => { v = Math.max(0, Math.min(100, v)); d.style.setProperty('--x', v + '%'); d.style.setProperty('--xn', String(v)); r.value = String(Math.round(v)); };
+    const FINE = 40;
     let fermo = false;
     const ridotto = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (ridotto) set(FINE);

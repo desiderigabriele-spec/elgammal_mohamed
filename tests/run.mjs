@@ -232,7 +232,7 @@ for (const [nomeDev, opt] of [['telefono', MOBILE], ['computer', DESKTOP]]) {
   const p = await ctx.newPage();
   await p.goto(BASE + '/'); await p.waitForTimeout(500);
   const r = await p.evaluate(() => ({ apri: document.querySelector('[data-apri]').offsetHeight, muro: getComputedStyle(document.querySelector('[data-muro]')).getPropertyValue('--p3').trim(), x: parseFloat(document.querySelector('[data-dis]').style.getPropertyValue('--x')) }));
-  check(r.apri < 900 && r.muro === '1' && r.x === 42, 'chi chiede meno movimento vede tutto subito, fermo', JSON.stringify(r));
+  check(r.apri < 900 && r.muro === '1' && r.x === 40, 'chi chiede meno movimento vede tutto subito, fermo', JSON.stringify(r));
   await ctx.close();
 }
 
